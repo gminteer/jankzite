@@ -13,6 +13,8 @@ cp -avf "/ctx/system_files"/. /
 # List of rpmfusion packages can be found here:
 # https://mirrors.rpmfusion.org/mirrorlist?path=free/fedora/updates/43/x86_64/repoview/index.html&protocol=https&redirect=1
 dnf5 config-manager setopt terra.enabled=1
+
+# Noctalia shell and bonus bits
 dnf5 install -y\
     noctalia\
     noctalia-greeter\
@@ -25,7 +27,39 @@ dnf5 install -y\
     oo7-daemon\
     oo7-cli\
     pam_oo7\
-    seahorse
+    seahorse\
+    qt6ct\
+
+# libvirtd-desktop
+dnf5 install -y\
+    guestfs-tools\
+    libguestfs\
+    libguestfs-xfs\
+    libosinfo\
+    libvirt-client\
+    libvirt-daemon\
+    libvirt-daemon-config-network\
+    libvirt-daemon-driver-interface\
+    libvirt-daemon-driver-network\
+    libvirt-daemon-driver-nodedev\
+    libvirt-daemon-driver-nwfilter\
+    libvirt-daemon-driver-qemu\
+    libvirt-daemon-driver-secret\
+    libvirt-daemon-driver-storage-core\
+    libvirt-dbus\
+    osinfo-db\
+    osinfo-db-tools\
+    netcat\
+    python3-virt-firmware\
+    qemu-kvm\
+    qemu-img\
+    swtpm\
+    virt-install\
+    virtiofsd
+
+# vte291
+dnf5 install -y vte291-gtk4
+
 dnf5 config-manager setopt terra.enabled=0
 
 # hack fix for oo7-daemon
