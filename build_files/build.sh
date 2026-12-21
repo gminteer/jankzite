@@ -31,7 +31,7 @@ dnf5 install -y\
     qt6ct\
     adw-gtk3-theme\
     nwg-look\
-    fcitx5
+    fcitx5-mozc
 
 # libvirtd-desktop
 dnf5 install -y\
