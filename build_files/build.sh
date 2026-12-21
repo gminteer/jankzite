@@ -30,7 +30,8 @@ dnf5 install -y\
     seahorse\
     qt6ct\
     adw-gtk3-theme\
-    nwg-look
+    nwg-look\
+    fcitx5
 
 # libvirtd-desktop
 dnf5 install -y\
