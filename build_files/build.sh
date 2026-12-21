@@ -23,6 +23,10 @@ dnf5 install -y\
     luciole\
     luciole-bash-completion\
     luciole-fish-completion\
+    oo7-daemon\
+    oo7-cli\
+    pam_oo7\
+    seahorse
 
 dnf5 config-manager setopt terra.enabled=0
 
