@@ -29,6 +29,8 @@ dnf5 install -y\
     pam_oo7\
     seahorse\
     qt6ct\
+    adw-gtk3-theme\
+    nwg-look
 
 # libvirtd-desktop
 dnf5 install -y\
