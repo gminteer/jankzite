@@ -78,3 +78,6 @@ systemctl disable plasmalogin.service
 systemctl enable greetd.service
 noctalia-greeter-apply-appearance --setup-system
 systemd-sysusers /usr/lib/sysusers.d/greetd.conf
+
+# rebuild system font cache
+fc-cache -f --system-only /usr/share/fonts
