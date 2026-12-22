@@ -2,10 +2,6 @@
 
 set -ouex pipefail
 
-# Copy the contents of system_files/ of the git repo to /
-cp -avf "/ctx/system_files"/. /
-
-
 ### Install packages
 
 # Packages can be installed from any enabled yum repo on the image.
@@ -78,6 +74,25 @@ systemctl disable plasmalogin.service
 systemctl enable greetd.service
 noctalia-greeter-apply-appearance --setup-system
 systemd-sysusers /usr/lib/sysusers.d/greetd.conf
+# todo: test to see if this is necessary
+semanage fcontext -a -e /var/lib/greetd /var/lib/noctalia-greeter
+
+# Copy the contents of system_files/ of the git repo to /
+cp -avf "/ctx/system_files"/. /
 
 # rebuild system font cache
 fc-cache -f --system-only /usr/share/fonts
+
+# add jankzite cosign key
+install -Dm644 /ctx/cosign.pub /etc/pki/containers/jankzite.pub
+python3 - <<'PY'
+import json
+p = "/etc/containers/policy.json"
+policy = json.load(open(p))
+policy["transports"].setdefault("docker", {})["ghcr.io/gminteer/jankzite"] = [{
+    "type": "sigstoreSigned",
+    "keyPaths": ["/etc/pki/containers/jankzite.pub"],
+    "signedIdentity": {"type": "matchRepository"},
+}]
+json.dump(policy, open(p, "w"), indent=4)
+PY

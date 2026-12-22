@@ -1,0 +1,3 @@
+docker:
+    ghcr.io/gminteer/jankzite:
+        use-sigstore-attachments: true
