@@ -72,7 +72,11 @@ ln -s /usr/libexec/oo7-daemon /usr/bin/oo7-daemon
 # switch display manager to noctalia-greeter
 systemctl disable plasmalogin.service
 systemctl enable greetd.service
+
+# generate initial setup and move to /usr
 noctalia-greeter-apply-appearance --setup-system
+mv /var/lib/noctalia-greeter/* /usr/share/noctalia-greeter
+
 # todo: test to see if this is necessary
 semanage fcontext -a -e /var/lib/greetd /var/lib/noctalia-greeter
 
@@ -93,5 +97,17 @@ policy["transports"].setdefault("docker", {})["ghcr.io/gminteer/jankzite"] = [{
 json.dump(policy, open(p, "w"), indent=4)
 PY
 
-# run dnf cleanup
+# cleanup
 dnf5 clean all
+rm -rf\
+    /boot/extlinux\
+    /run/dnf\
+    /run/selinux-policy\
+    /var/cache/*\
+    /var/lib/dnf\
+    /var/lib/rpm-state\
+    /var/log/*
+
+
+# run container lint
+bootc container lint
