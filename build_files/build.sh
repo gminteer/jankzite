@@ -65,5 +65,16 @@ dnf5 install -y vte291-gtk4
 
 dnf5 config-manager setopt terra.enabled=0
 
+# make virtd users
+systemd-sysusers /usr/lib/sysusers.d/libvirt.conf
+systemd-sysusers /usr/lib/sysusers.d/libvirt-qemu.conf
+systemd-sysusers /usr/lib/sysusers.d/libvirt-dbus.conf
+
 # hack fix for oo7-daemon
 ln -s /usr/libexec/oo7-daemon /usr/bin/oo7-daemon
+
+# switch display manager to noctalia-greeter
+systemctl disable plasmalogin.service
+systemctl enable greetd.service
+noctalia-greeter-apply-appearance --setup-system
+systemd-sysusers /usr/lib/sysusers.d/greetd.conf
