@@ -31,6 +31,9 @@ dnf5 install -y\
 # bring back fcitx5
 dnf5 install -y --setopt=install_weak_deps=False fcitx5-mozc
 
+# Add CaskaydiaCove Nerd Font
+dnf5 install -y cascadia-code-nf-fonts cascadia-mono-nf-fonts
+
 # libvirtd-desktop
 dnf5 install -y\
     guestfs-tools\
@@ -76,9 +79,6 @@ semanage fcontext -a -e /var/lib/greetd /var/lib/noctalia-greeter
 # Copy the contents of system_files/ of the git repo to /
 cp -avf "/ctx/system_files"/. /
 
-# rebuild system font cache
-fc-cache -f --system-only /usr/share/fonts
-
 # add jankzite cosign key to policy
 # (swiped from https://github.com/tedohayer/aerinite/blob/main/build_files/build.sh)
 python3 - <<'PY'
@@ -92,3 +92,6 @@ policy["transports"].setdefault("docker", {})["ghcr.io/gminteer/jankzite"] = [{
 }]
 json.dump(policy, open(p, "w"), indent=4)
 PY
+
+# run dnf cleanup
+dnf5 clean all
