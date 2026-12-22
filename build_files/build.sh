@@ -61,11 +61,6 @@ dnf5 install -y vte291-gtk4
 
 dnf5 config-manager setopt terra.enabled=0
 
-# make virtd users
-systemd-sysusers /usr/lib/sysusers.d/libvirt.conf
-systemd-sysusers /usr/lib/sysusers.d/libvirt-qemu.conf
-systemd-sysusers /usr/lib/sysusers.d/libvirt-dbus.conf
-
 # hack fix for oo7-daemon
 ln -s /usr/libexec/oo7-daemon /usr/bin/oo7-daemon
 
@@ -73,7 +68,6 @@ ln -s /usr/libexec/oo7-daemon /usr/bin/oo7-daemon
 systemctl disable plasmalogin.service
 systemctl enable greetd.service
 noctalia-greeter-apply-appearance --setup-system
-systemd-sysusers /usr/lib/sysusers.d/greetd.conf
 # todo: test to see if this is necessary
 semanage fcontext -a -e /var/lib/greetd /var/lib/noctalia-greeter
 
@@ -83,8 +77,8 @@ cp -avf "/ctx/system_files"/. /
 # rebuild system font cache
 fc-cache -f --system-only /usr/share/fonts
 
-# add jankzite cosign key
-install -Dm644 /ctx/cosign.pub /etc/pki/containers/jankzite.pub
+# add jankzite cosign key to policy
+# (swiped from https://github.com/tedohayer/aerinite/blob/main/build_files/build.sh)
 python3 - <<'PY'
 import json
 p = "/etc/containers/policy.json"
