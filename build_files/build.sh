@@ -26,8 +26,10 @@ dnf5 install -y\
     seahorse\
     qt6ct\
     adw-gtk3-theme\
-    nwg-look\
-    fcitx5-mozc
+    nwg-look
+
+# bring back fcitx5
+dnf5 install -y --setopt=install_weak_deps=False fcitx5-mozc
 
 # libvirtd-desktop
 dnf5 install -y\
