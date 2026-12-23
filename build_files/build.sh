@@ -68,9 +68,6 @@ dnf5 install -y\
     virt-install\
     virtiofsd
 
-# vte291
-dnf5 install -y vte291-gtk4
-
 dnf5 config-manager setopt terra.enabled=0
 
 # hack fix for oo7-daemon
