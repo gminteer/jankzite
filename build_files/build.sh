@@ -19,6 +19,7 @@ dnf5 remove -y\
     gnome-shell\
     mutter\
     nautilus\
+    rom-properties
 
 # Noctalia shell and bonus bits
 dnf5 install -y\
