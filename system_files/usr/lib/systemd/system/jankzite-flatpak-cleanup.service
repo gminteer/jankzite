@@ -1,0 +1,15 @@
+[Unit]
+Description=Remove unwanted default bazzite-gnome flatpaks
+After=local-fs.target
+ConditionPathExists=!/var/lib/jankzite-flatpak-cleanup.done
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/flatpak uninstall -y --system --noninteractive org.gnome.NautilusPreviewer page.tesk.Refine com.mattjakeman.ExtensionManager org.gnome.Weather org.gnome.TextEditor
+ExecStart=/usr/bin/flatpak install -y --system --noninteractive org.kde.kate
+ExecStart=/usr/bin/flatpak override --system --filesystem=host org.kde.kate
+ExecStartPost=/usr/bin/touch /var/lib/jankzite-flatpak-cleanup.done
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

@@ -10,6 +10,16 @@ set -ouex pipefail
 # https://mirrors.rpmfusion.org/mirrorlist?path=free/fedora/updates/43/x86_64/repoview/index.html&protocol=https&redirect=1
 dnf5 config-manager setopt terra.enabled=1
 
+# Remove gnome shell, control center, mutter, and natilus
+dnf5 remove -y\
+    gdm\
+    gnome-control-center\
+    gnome-session\
+    gnome-session-wayland-session\
+    gnome-shell\
+    mutter\
+    nautilus\
+
 # Noctalia shell and bonus bits
 dnf5 install -y\
     noctalia\
@@ -20,16 +30,13 @@ dnf5 install -y\
     luciole\
     luciole-bash-completion\
     luciole-fish-completion\
-    oo7-daemon\
     oo7-cli\
-    pam_oo7\
     seahorse\
     qt6ct\
-    adw-gtk3-theme\
     nwg-look
 
-# bring back fcitx5
-dnf5 install -y --setopt=install_weak_deps=False fcitx5-mozc
+# bring back fcitx5, leaving out for right now it pulls in a ton of stuff there might be a better way
+#dnf5 install -y --setopt=install_weak_deps=False fcitx5-mozc
 
 # Add CaskaydiaCove Nerd Font
 dnf5 install -y cascadia-code-nf-fonts cascadia-mono-nf-fonts
@@ -70,7 +77,6 @@ dnf5 config-manager setopt terra.enabled=0
 ln -s /usr/libexec/oo7-daemon /usr/bin/oo7-daemon
 
 # switch display manager to greetd
-systemctl disable plasmalogin.service || systemctl disable gdm.service || true
 systemctl enable greetd.service
 
 # generate initial setup and move to /usr
@@ -83,6 +89,9 @@ semanage fcontext -a -e /var/lib/greetd /var/lib/noctalia-greeter
 
 # Copy the contents of system_files/ of the git repo to /
 cp -avf "/ctx/system_files"/. /
+
+# alter pre-installed flatpaks
+systemctl enable jankzite-flatpak-cleanup.service
 
 # add jankzite cosign key to policy
 # (swiped from https://github.com/tedohayer/aerinite/blob/main/build_files/build.sh)
