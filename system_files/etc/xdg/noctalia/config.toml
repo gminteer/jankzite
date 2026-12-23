@@ -1,0 +1,67 @@
+[idle]
+behavior_order = ["lock", "screen-off"]
+pre_action_fade_seconds = 2.0
+timeout = 600
+
+[plugins]
+enabled = [
+    "barrulus/umbriel-shaders",
+    "nzlov/daily-wallpaper",
+    "0rz0rz0rz/umbriel-settings",
+    "vn1k/cursor",
+]
+
+[idle.behavior.screen-off]
+timeout = 600
+action = "screen_off"
+enabled = true
+
+[bar.default]
+background_opacity = 0.80
+contact_shadow = true
+position = "bottom"
+thickness = 36
+margin_ends = 300
+start = ["workspaces", "bar", "umbriel-settings", "control-center"]
+center = ["clock", "spacer", "weather"]
+end = ["tray", "notifications", "clipboard", "network", "bluebooth", "volume", "session"]
+
+[shell]
+font_family = "Adwaita Sans"
+polkit_agent = true
+polkit_colorize_icons = true
+umbriel_audio_provider_enabled = true
+
+[theme]
+builtin = "Gruvbox"
+
+[theme.templates]
+builtin_ids = ["btop", "gtk3", "gtk4", "kitty", "luciole", "qt", "umbriel"]
+community_ids = ["fastfetch", "bat", "eza", "fzf", "starship"]
+
+[wallpaper.default]
+path = "/usr/share/wallpapers/convergence.jxl"
+
+[widget.bar]
+type = "noctalia/umbriel-companion:bar"
+
+[widget.clock]
+format = "{:%I:%M%p}"
+
+[widget.keyboard_layout]
+show_label = false
+
+[widget.network]
+show_label = false
+
+[widget.spacer]
+type = "spacer"
+
+[widget.tray]
+drawer = true
+
+[widget.umbriel-settings]
+type = "0rz0rz0rz/umbriel-settings:settings"
+
+[widget.weather]
+show_condition = false
