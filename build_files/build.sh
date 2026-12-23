@@ -10,7 +10,7 @@ set -ouex pipefail
 # https://mirrors.rpmfusion.org/mirrorlist?path=free/fedora/updates/43/x86_64/repoview/index.html&protocol=https&redirect=1
 dnf5 config-manager setopt terra.enabled=1
 
-# Remove gnome shell, control center, mutter, and natilus
+# Remove gnome shell, control center, mutter, nautilus, and ptyxis
 dnf5 remove -y\
     gdm\
     gnome-control-center\
@@ -21,7 +21,7 @@ dnf5 remove -y\
     nautilus\
     rom-properties
 
-# Noctalia shell and bonus bits
+# Add Noctalia shell and bonus bits
 dnf5 install -y\
     noctalia\
     noctalia-greeter\
@@ -36,13 +36,18 @@ dnf5 install -y\
     qt6ct\
     nwg-look
 
-# bring back fcitx5, leaving out for right now it pulls in a ton of stuff there might be a better way
+# Add fcitx5, leaving out for right now
 #dnf5 install -y --setopt=install_weak_deps=False fcitx5-mozc
 
 # Add CaskaydiaCove Nerd Font
 dnf5 install -y cascadia-code-nf-fonts cascadia-mono-nf-fonts
 
-# libvirtd-desktop
+# Add kitty (from a COPR, since the fedora RPM is out of date)
+dnf5 copr enable -y solopasha/kitty
+dnf5 install -y kitty
+dnf5 copr disable -y solopasha/kitty
+
+# Add libvirtd-desktop
 dnf5 install -y\
     guestfs-tools\
     libguestfs\
@@ -68,6 +73,20 @@ dnf5 install -y\
     swtpm\
     virt-install\
     virtiofsd
+
+# Add CLI bling
+dnf5 install -y\
+    atuin\
+    bat\
+    cowsay\
+    dysk\
+    eza\
+    fortune\
+    fzf\
+    micro\
+    ripgrep\
+    starship\
+    television\
 
 dnf5 config-manager setopt terra.enabled=0
 
