@@ -69,12 +69,13 @@ dnf5 config-manager setopt terra.enabled=0
 # hack fix for oo7-daemon
 ln -s /usr/libexec/oo7-daemon /usr/bin/oo7-daemon
 
-# switch display manager to noctalia-greeter
-systemctl disable plasmalogin.service
+# switch display manager to greetd
+systemctl disable plasmalogin.service || systemctl disable gdm.service || true
 systemctl enable greetd.service
 
 # generate initial setup and move to /usr
 noctalia-greeter-apply-appearance --setup-system
+# * should just be "greeter.toml" and "sync.toml"
 mv /var/lib/noctalia-greeter/* /usr/share/noctalia-greeter
 
 # todo: test to see if this is necessary
