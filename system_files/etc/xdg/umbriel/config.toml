@@ -1,13 +1,27 @@
+[include]
+files = [
+    "/usr/share/umbriel/effects/border/pulse/effect.toml",
+    "/usr/share/umbriel/effects/animation/reveal/effect.toml"
+]
+
 [general]
-autostart = ["noctalia"]
+autostart = ["noctalia", "fcitx5 -d"]
 honor_restored_maximize = true
 show_cheatsheet = false
 
 [appearance.blur]
 radius = 3
 
-[keybinds]
+[effects]
+border = "pulse"
 
+[animation.windows_in]
+effect = "reveal"
+
+[animation.windows_out]
+effect = "reveal"
+
+[keybinds]
 # Applications and session
 "Mod+Return" = { action = "spawn kitty", repeat = false }
 "Mod" = "spawn noctalia msg panel-toggle launcher"

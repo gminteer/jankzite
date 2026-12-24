@@ -38,7 +38,7 @@ dnf5 install -y\
     python3-tomlkit
 
 # Add fcitx5
-dnf5 install -y --setopt=install_weak_deps=False fcitx5-mozc
+dnf5 install -y --setopt=install_weak_deps=False fcitx5-mozc fcitx5-configtool
 
 # Add CaskaydiaCove Nerd Font
 dnf5 install -y cascadia-code-nf-fonts cascadia-mono-nf-fonts

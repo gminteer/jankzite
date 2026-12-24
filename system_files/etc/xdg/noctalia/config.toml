@@ -87,6 +87,7 @@ type = "spacer"
 
 [widget.tray]
 drawer = true
+pinned = ["Fcitx"]
 
 [widget.umbriel-settings]
 type = "0rz0rz0rz/umbriel-settings:settings"
