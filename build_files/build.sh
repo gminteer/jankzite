@@ -110,7 +110,8 @@ dnf5 install -y\
     micro\
     ripgrep\
     starship\
-    television
+    television\
+    zoxide
 
 # Add some more bling that isn't in fedora/terra from a COPR
 dnf5 copr enable -y arcticlore/candy
