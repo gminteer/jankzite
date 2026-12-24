@@ -111,6 +111,12 @@ cp -avf "/ctx/system_files"/. /
 # alter pre-installed flatpaks
 systemctl enable jankzite-flatpak-cleanup.service
 
+# give flatpaks access to /usr/local/share/icons, gtk configs, and themes by default
+flatpak override --system --filesystem=/usr/local/share/icons:ro
+flatpak override --system --filesystem=xdg-data/themes:ro
+flatpak override --system --filesystem=xdg-config/gtk-4.0:ro
+flatpak override --system --filesystem=xdg-config/gtk-3.0:ro
+
 # add jankzite cosign key to policy
 # (swiped from https://github.com/tedohayer/aerinite/blob/main/build_files/build.sh)
 python3 - <<'PY'
