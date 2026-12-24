@@ -106,6 +106,7 @@ dnf5 install -y\
     cowsay\
     dysk\
     eza\
+    fd-find\
     fortune\
     fzf\
     micro\
