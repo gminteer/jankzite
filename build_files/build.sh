@@ -118,16 +118,13 @@ cp -avf "/ctx/system_files"/. /
 
 # install gruvbox icons
 git clone https://github.com/SylEleuth/gruvbox-plus-icon-pack.git
-cp -avf gruvbox-plus-icon-pack/Gruvbox-Plus-Dark /usr/share/icons
-cp -avf gruvbox-plus-icon-pack/Gruvbox-Plus-Light /usr/share/icons
+cp -af gruvbox-plus-icon-pack/Gruvbox-Plus-Dark /usr/share/icons
+cp -af gruvbox-plus-icon-pack/Gruvbox-Plus-Light /usr/share/icons
 gtk-update-icon-cache -f -t /usr/share/icons/Gruvbox-Plus-Dark
 gtk-update-icon-cache -f -t /usr/share/icons/Gruvbox-Plus-Light
 
 # alter pre-installed flatpaks
 systemctl enable jankzite-flatpak-cleanup.service
-
-# install gruvbox icon pack
-systemctl enable jankzite-icon-helper.service
 
 # give flatpaks access to /usr/local/share/icons, gtk configs, and themes by default
 flatpak override --system --filesystem=/usr/local/share/icons:ro
