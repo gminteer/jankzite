@@ -119,6 +119,9 @@ cp -avf "/ctx/system_files"/. /
 # alter pre-installed flatpaks
 systemctl enable jankzite-flatpak-cleanup.service
 
+# install gruvbox icon pack
+systemctl enable jankzite-icon-helper.service
+
 # give flatpaks access to /usr/local/share/icons, gtk configs, and themes by default
 flatpak override --system --filesystem=/usr/local/share/icons:ro
 flatpak override --system --filesystem=xdg-data/themes:ro
