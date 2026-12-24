@@ -116,6 +116,13 @@ semanage fcontext -a -e /var/lib/greetd /var/lib/noctalia-greeter
 # Copy the contents of system_files/ of the git repo to /
 cp -avf "/ctx/system_files"/. /
 
+# install gruvbox icons
+git clone https://github.com/SylEleuth/gruvbox-plus-icon-pack.git
+cp -avf gruvbox-plus-icon-pack/Gruvbox-Plus-Dark /usr/share/icons
+cp -avf gruvbox-plus-icon-pack/Gruvbox-Plus-Light /usr/share/icons
+gtk-update-icon-cache -f -t /usr/share/icons/Gruvbox-Plus-Dark
+gtk-update-icon-cache -f -t /usr/share/icons/Gruvbox-Plus-Light
+
 # alter pre-installed flatpaks
 systemctl enable jankzite-flatpak-cleanup.service
 
