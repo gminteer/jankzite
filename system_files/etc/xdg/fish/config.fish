@@ -5,5 +5,5 @@ if status is-interactive
     eval "$(atuin init fish)"
     eval "$(zoxide init fish)"
     set -g fish_greeting
-    fortune | cowsay -r
+    fortune | cowsay -r | lolcrab -g spectral
 end

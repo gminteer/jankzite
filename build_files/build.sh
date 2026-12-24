@@ -87,7 +87,14 @@ dnf5 install -y\
     micro\
     ripgrep\
     starship\
-    television\
+    television
+
+# Add some more bling that isn't in fedora/terra from a COPR
+dnf5 copr enable arcticlore/candy
+dnf5 install -y\
+    lolcrab\
+    tealdeer
+dnf5 copr disable articlore/candy
 
 dnf5 config-manager setopt terra.enabled=0
 
