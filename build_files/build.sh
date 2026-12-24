@@ -37,7 +37,7 @@ dnf5 install -y\
     nwg-look\
     python3-tomlkit
 
-# Add fcitx5, leaving out for right now
+# Add fcitx5
 dnf5 install -y --setopt=install_weak_deps=False fcitx5-mozc
 
 # Add CaskaydiaCove Nerd Font
@@ -106,8 +106,8 @@ systemctl enable greetd.service
 
 # generate initial setup and move to /usr
 noctalia-greeter-apply-appearance --setup-system
-# * should just be "greeter.toml" and "sync.toml"
-mv /var/lib/noctalia-greeter/* /usr/share/noctalia-greeter
+rm /var/lib/noctalia-greeter/greeter.toml
+mv /var/lib/noctalia-greeter/sync.toml /usr/share/noctalia-greeter
 
 # todo: test to see if this is necessary
 semanage fcontext -a -e /var/lib/greetd /var/lib/noctalia-greeter
