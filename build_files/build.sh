@@ -102,6 +102,7 @@ dnf5 install -y\
 dnf5 install -y\
     atuin\
     bat\
+    bat-extras\
     cowsay\
     dysk\
     eza\
