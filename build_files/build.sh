@@ -36,7 +36,11 @@ dnf5 install -y\
     seahorse\
     qt6ct\
     nwg-look\
-    python3-tomlkit
+    python3-tomlkit\
+    python3-wand
+
+# win2xcur needed for cursor plugin
+pip install win2xcur
 
 # Add fcitx5
 dnf5 install -y --setopt=install_weak_deps=False fcitx5-mozc fcitx5-configtool
