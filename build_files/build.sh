@@ -44,6 +44,23 @@ dnf5 install -y --setopt=install_weak_deps=False fcitx5-mozc fcitx5-configtool
 # Add CaskaydiaCove Nerd Font
 dnf5 install -y cascadia-code-nf-fonts cascadia-mono-nf-fonts
 
+# Install vscode from microsoft repo
+rpm --import https://packages.microsoft.com/keys/microsoft.asc
+
+cat <<EOF > /etc/yum.repos.d/vscode.repo
+[code]
+name=Visual Studio Code
+baseurl=https://packages.microsoft.com/yumrepos/vscode
+enabled=1
+autorefresh=1
+type=rpm-md
+gpgcheck=1
+gpgkey=https://packages.microsoft.com/keys/microsoft.asc
+EOF
+
+dnf5 install -y code
+sed -i 's/enabled=1/enabled=0/' /etc/yum.repos.d/vscode.repo
+
 # Add kitty (from a COPR, since the fedora RPM is out of date)
 dnf5 copr enable -y solopasha/kitty
 dnf5 install -y kitty
