@@ -127,7 +127,7 @@ gtk-update-icon-cache -f -t /usr/share/icons/Gruvbox-Plus-Light
 systemctl enable jankzite-flatpak-cleanup.service
 
 # poke holes in flatpak sandbox for theme data
-sytemctl enable jankzite-flatpak-theme-overrides.service
+systemctl enable jankzite-flatpak-theme-overrides.service
 
 # add jankzite cosign key to policy
 # (swiped from https://github.com/tedohayer/aerinite/blob/main/build_files/build.sh)
@@ -153,7 +153,6 @@ rm -rf\
     /var/lib/dnf\
     /var/lib/rpm-state\
     /var/log/*
-
 
 # run container lint
 bootc container lint
