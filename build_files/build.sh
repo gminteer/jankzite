@@ -126,11 +126,8 @@ gtk-update-icon-cache -f -t /usr/share/icons/Gruvbox-Plus-Light
 # alter pre-installed flatpaks
 systemctl enable jankzite-flatpak-cleanup.service
 
-# give flatpaks access to /usr/local/share/icons, gtk configs, and themes by default
-flatpak override --system --filesystem=/usr/local/share/icons:ro
-flatpak override --system --filesystem=xdg-data/themes:ro
-flatpak override --system --filesystem=xdg-config/gtk-4.0:ro
-flatpak override --system --filesystem=xdg-config/gtk-3.0:ro
+# poke holes in flatpak sandbox for theme data
+sytemctl enable jankzite-flatpak-theme-overrides.service
 
 # add jankzite cosign key to policy
 # (swiped from https://github.com/tedohayer/aerinite/blob/main/build_files/build.sh)

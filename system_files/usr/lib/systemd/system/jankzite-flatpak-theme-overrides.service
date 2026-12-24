@@ -1,0 +1,16 @@
+[Unit]
+Description=Poke holes in flatpak sandbox so apps can see theme data
+After=local-fs.target
+ConditionPathExists=!/var/lib/jankzite-flatpak-theme-overrides.done
+
+[Service]
+Type=oneshot
+ExecStart=flatpak override --system --filesystem=/usr/local/share/icons:ro
+ExecStart=flatpak override --system --filesystem=xdg-data/themes:ro
+ExecStart=flatpak override --system --filesystem=xdg-config/gtk-4.0:ro
+ExecStart=flatpak override --system --filesystem=xdg-config/gtk-3.0:ro
+ExecStartPost=/usr/bin/touch /var/lib/jankzite-flatpak-theme-overrides.done
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
