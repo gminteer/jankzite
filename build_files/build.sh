@@ -34,7 +34,8 @@ dnf5 install -y\
     oo7-cli\
     seahorse\
     qt6ct\
-    nwg-look
+    nwg-look\
+    python3-tomlkit
 
 # Add fcitx5, leaving out for right now
 #dnf5 install -y --setopt=install_weak_deps=False fcitx5-mozc
