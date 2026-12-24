@@ -29,7 +29,7 @@ thickness = 36
 margin_ends = 300
 start = ["control-center", "workspaces", "group: umbriel-widgets"]
 center = ["clock", "spacer", "weather"]
-end = ["tray", "notifications", "clipboard", "network", "bluebooth", "volume", "session"]
+end = ["tray", "notifications", "clipboard", "network", "bluebooth", "volume", "wallpaper-info", "session"]
 
 [bar.default.capsule_group]
 accordion = true
@@ -90,6 +90,10 @@ drawer = true
 
 [widget.umbriel-settings]
 type = "0rz0rz0rz/umbriel-settings:settings"
+
+[widget.wallpaper-info]
+type = "nzlov/daily-wallpaper:widget"
+show_text = false
 
 [widget.weather]
 show_condition = false
