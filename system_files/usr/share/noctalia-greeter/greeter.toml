@@ -10,3 +10,7 @@ time_format="{:%I:%M%p}"
 
 [idle]
 timeout=300
+
+[cursor]
+theme = "Adwaita"
+size = 24
