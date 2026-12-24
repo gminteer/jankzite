@@ -61,6 +61,10 @@ path = "/usr/share/wallpapers/convergence.png"
 [widget.companion]
 type = "noctalia/umbriel-companion:bar"
 
+[widget.control-center]
+custom_image = "/usr/share/gnome-shell/extensions/logomenu@aryan_k/Resources/bazzite-logo-symbolic.svg"
+custom_image_colorize = true
+
 [widget.clock]
 format = "{:%I:%M%p}"
 
