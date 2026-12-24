@@ -40,7 +40,8 @@ dnf5 install -y\
     python3-wand
 
 # win2xcur needed for cursor plugin
-pip install win2xcur
+# doing it the sloppy way
+pip install --prefix=/usr --break-system-packages win2xcur
 
 # Add fcitx5
 dnf5 install -y --setopt=install_weak_deps=False fcitx5-mozc fcitx5-configtool
