@@ -122,6 +122,10 @@ dnf5 install -y\
     tealdeer
 dnf5 copr disable -y arcticlore/candy
 
+# Add isd AppImage
+curl -L https://github.com/kainctl/isd/releases/download/latest/isd.x86_64-linux.AppImage --output /usr/bin/isd
+chmod +x /usr/bin/isd
+
 dnf5 config-manager setopt terra.enabled=0
 
 # hack fix for oo7-daemon
