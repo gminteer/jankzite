@@ -1,18 +1,23 @@
 [idle]
 behavior_order = ["lock", "screen-off"]
 pre_action_fade_seconds = 2.0
-timeout = 600
+timeout = 300
 
 [plugins]
 enabled = [
     "barrulus/umbriel-shaders",
     "nzlov/daily-wallpaper",
+    "noctalia/umbriel-companion",
     "0rz0rz0rz/umbriel-settings",
     "vn1k/cursor",
+    "prponkshe/umbriel-displays",
+    "soul/umbriel-keybinds"
 ]
 
+[plugin_settings."nzlov/daily-wallpaper"]
+source = "nasa"
+
 [idle.behavior.screen-off]
-timeout = 600
 action = "screen_off"
 enabled = true
 
@@ -22,9 +27,20 @@ contact_shadow = true
 position = "bottom"
 thickness = 36
 margin_ends = 300
-start = ["workspaces", "bar", "umbriel-settings", "control-center"]
+start = ["control-center", "workspaces", "group: umbriel-widgets"]
 center = ["clock", "spacer", "weather"]
 end = ["tray", "notifications", "clipboard", "network", "bluebooth", "volume", "session"]
+
+[bar.default.capsule_group]
+accordion = true
+accordion_direction = "end"
+border_width = 1.0
+enabled = true
+fill = "surface_container"
+id = "umbriel-widgets"
+members = [ "companion", "umbriel-settings", "displays", "cursor", "shaders", "keybinds" ]
+opacity = 1.0
+padding = 6.0
 
 [shell]
 font_family = "Adwaita Sans"
@@ -40,19 +56,31 @@ builtin_ids = ["btop", "gtk3", "gtk4", "kitty", "luciole", "qt", "umbriel"]
 community_ids = ["fastfetch", "bat", "eza", "fzf", "starship"]
 
 [wallpaper.default]
-path = "/usr/share/wallpapers/convergence.jxl"
+path = "/usr/share/wallpapers/convergence.png"
 
-[widget.bar]
+[widget.companion]
 type = "noctalia/umbriel-companion:bar"
 
 [widget.clock]
 format = "{:%I:%M%p}"
+
+[widget.cursor]
+type = "vn1k/cursor:widget"
+
+[widget.displays]
+type = "prponkshe/umbriel-displays:bar"
+
+[widget.keybinds]
+type = "soul/umbriel-keybinds:bar"
 
 [widget.keyboard_layout]
 show_label = false
 
 [widget.network]
 show_label = false
+
+[widget.shaders]
+type = "barrulus/umbriel-shaders:shaders-bar"
 
 [widget.spacer]
 type = "spacer"

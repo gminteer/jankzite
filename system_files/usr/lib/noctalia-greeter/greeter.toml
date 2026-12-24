@@ -1,0 +1,11 @@
+[session]
+default="Umbriel"
+
+[appearance.wallpaper]
+path="/usr/share/wallpapers/convergence.png"
+
+[clock]
+time_format="{:%I:%M%p}"
+
+[idle]
+timeout=300

@@ -1,0 +1,8 @@
+schema_version = 1
+
+[browser]
+background_opacity = 0.8
+show_drives = false
+show_network = false
+show_preview = false
+view_mode = "list"

@@ -1,0 +1,12 @@
+[theme]
+name = "gruvbox"
+
+[colors]
+AlertInfo="#98971a"
+AlertWarn="#fabd2f"
+AlertError="#fb4934"
+Annotation="#689d6a"
+Guidance="#458588"
+Important="#d3869b"
+Title="#f9f5d7"
+Muted="#a89984"
