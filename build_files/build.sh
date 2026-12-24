@@ -38,7 +38,7 @@ dnf5 install -y\
     python3-tomlkit
 
 # Add fcitx5, leaving out for right now
-#dnf5 install -y --setopt=install_weak_deps=False fcitx5-mozc
+dnf5 install -y --setopt=install_weak_deps=False fcitx5-mozc
 
 # Add CaskaydiaCove Nerd Font
 dnf5 install -y cascadia-code-nf-fonts cascadia-mono-nf-fonts
@@ -90,11 +90,11 @@ dnf5 install -y\
     television
 
 # Add some more bling that isn't in fedora/terra from a COPR
-dnf5 copr enable arcticlore/candy
+dnf5 copr enable -y arcticlore/candy
 dnf5 install -y\
     lolcrab\
     tealdeer
-dnf5 copr disable articlore/candy
+dnf5 copr disable -y arcticlore/candy
 
 dnf5 config-manager setopt terra.enabled=0
 
