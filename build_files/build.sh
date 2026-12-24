@@ -111,6 +111,7 @@ dnf5 install -y\
     ripgrep\
     starship\
     television\
+    ugrep\
     zoxide
 
 # Add some more bling that isn't in fedora/terra from a COPR
