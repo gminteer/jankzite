@@ -56,7 +56,7 @@ builtin_ids = ["btop", "gtk3", "gtk4", "kitty", "luciole", "qt", "umbriel"]
 community_ids = ["fastfetch", "bat", "eza", "fzf", "starship"]
 
 [wallpaper.default]
-path = "/usr/share/wallpapers/convergence.png"
+path = "/usr/share/backgrounds/convergence.jxl"
 
 [widget.companion]
 type = "noctalia/umbriel-companion:bar"

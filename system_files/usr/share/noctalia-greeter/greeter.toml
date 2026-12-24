@@ -2,7 +2,7 @@
 default="Umbriel"
 
 [appearance.wallpaper]
-path="/usr/share/wallpapers/convergence.png"
+path="/usr/share/backgrounds/convergence.jxl"
 fill_mode="crop"
 
 [clock]
