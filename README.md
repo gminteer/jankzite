@@ -1,10 +1,10 @@
-# Jankzite!
+# Jankzite
 
 A rough Work In Progress of what will eventually be an opinionated spin on Bazzite with Noctalia as the default shell.
 
 ## What it is/does
 
-The base is currently bazzite-nvidia open, with most of gnome's core stripped out:
+The base is currently bazzite-nvidia-open, with most of gnome's core stripped out:
     - gdm
     - gnome control center
     - gnome-session
@@ -26,6 +26,10 @@ Then a bunch of stuff gets added:
     - Gruvbox-Plus icons
 
 Halfway reasonable global configs are provided for most things.
+
+## Janky things
+
+- Templating is turned on out of the box for all supported and shipped apps, but in most cases you'll need to create local versions of config files and/or take some additional steps to get it working. See the links in the templates section of noctalia control center for details.
 
 ## Roadmap
 
