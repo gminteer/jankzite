@@ -109,6 +109,7 @@ dnf5 install -y\
     fd-find\
     fortune\
     fzf\
+    inxi\
     micro\
     ripgrep\
     starship\
@@ -127,6 +128,11 @@ dnf5 copr disable -y arcticlore/candy
 dnf5 copr enable -y lazyjournal/lazyjournal
 dnf5 install -y lazyjournal
 dnf5 copr disable -y lazyjournal/lazyjournal
+
+# Add snitch
+curl -L https://github.com/karol-broda/snitch/releases/download/v0.2.2/snitch_0.2.2_linux_amd64.rpm --output ./snitch.rpm
+dnf5 install -y ./snitch.rpm
+rm ./snitch.rpm
 
 # Add isd AppImage
 curl -L https://github.com/kainctl/isd/releases/download/latest/isd.x86_64-linux.AppImage --output /usr/bin/isd
