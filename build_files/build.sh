@@ -151,8 +151,6 @@ systemctl enable greetd.service
 noctalia-greeter-apply-appearance --setup-system
 rm /var/lib/noctalia-greeter/greeter.toml
 mv /var/lib/noctalia-greeter/sync.toml /usr/share/noctalia-greeter
-# greeter can't display jxls apparently
-magick /usr/share/backgrounds/convergence.jxl /usr/share/backgrounds/convergence.webp
 
 # todo: test to see if this is necessary
 semanage fcontext -a -e /var/lib/greetd /var/lib/noctalia-greeter
