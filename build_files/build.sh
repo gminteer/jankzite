@@ -154,7 +154,7 @@ dnf5 install -y ./snitch.rpm
 rm ./snitch.rpm
 
 # Add isd AppImage
-curl -L https://github.com/kainctl/isd/releases/download/latest/isd.x86_64-linux.AppImage --output /usr/bin/isd
+curl -L https://github.com/kainctl/isd/releases/download/v0.6.3/isd.x86_64-linux.AppImage --output /usr/bin/isd
 chmod +x /usr/bin/isd
 
 dnf5 config-manager setopt terra.enabled=0
