@@ -10,13 +10,14 @@ set -ouex pipefail
 # https://mirrors.rpmfusion.org/mirrorlist?path=free/fedora/updates/43/x86_64/repoview/index.html&protocol=https&redirect=1
 dnf5 config-manager setopt terra.enabled=1
 
-# Remove gnome shell, control center, mutter, nautilus, ptyxis, and rom properties
+# Remove gnome shell, control center, ibus, mutter, nautilus, ptyxis, and rom properties
 dnf5 remove -y\
     gdm\
     gnome-control-center\
     gnome-session\
     gnome-session-wayland-session\
     gnome-shell\
+    ibus\
     mutter\
     nautilus\
     ptyxis\
