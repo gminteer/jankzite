@@ -35,14 +35,18 @@ dnf5 install -y\
     luciole-fish-completion\
     oo7-cli\
     seahorse\
-    qt6ct\
     nwg-look\
     python3-tomlkit\
     python3-wand
 
 # win2xcur needed for cursor plugin
-# doing it the sloppy way
+# doing it the sloppy way, it's bad, but I don't think it'll cause any problems
 pip install --prefix=/usr --break-system-packages win2xcur
+
+# Add qt6ct-kde
+dnf5 copr enable -y duxlabs/dux-repo
+dnf5 install -y qt6ct-kde
+dnf5 copr disable -y duxlabs/dux-repo
 
 # Add fcitx5
 dnf5 install -y --setopt=install_weak_deps=False fcitx5-mozc fcitx5-configtool
