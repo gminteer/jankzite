@@ -1,2 +1,6 @@
 [include]
 files = ["/etc/xdg/noctalia/config.toml"]
+
+[plugin_settings."soul/umbriel-keybinds"]
+config_path = "~/.config/umbriel/config.toml"
+scan_includes = true
