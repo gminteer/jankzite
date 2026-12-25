@@ -150,8 +150,9 @@ cp -avf "/ctx/system_files"/. /
 
 # install gruvbox icons
 git clone https://github.com/SylEleuth/gruvbox-plus-icon-pack.git
-cp -af gruvbox-plus-icon-pack/Gruvbox-Plus-Dark /usr/share/icons
-cp -af gruvbox-plus-icon-pack/Gruvbox-Plus-Light /usr/share/icons
+mv gruvbox-plus-icon-pack/Gruvbox-Plus-Dark /usr/share/icons
+mv gruvbox-plus-icon-pack/Gruvbox-Plus-Light /usr/share/icons
+rm -rf gruvbox-plus-icon-pack
 gtk-update-icon-cache -f -t /usr/share/icons/Gruvbox-Plus-Dark
 gtk-update-icon-cache -f -t /usr/share/icons/Gruvbox-Plus-Light
 
