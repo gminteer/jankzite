@@ -16,6 +16,9 @@ enabled = [
 [plugin_settings."nzlov/daily-wallpaper"]
 source = "nasa"
 
+[plugin_settings."soul/umbriel-keybinds"]
+config_path = "/etc/xdg/umbriel/config.toml"
+
 [idle.behavior.screen-off]
 action = "screen_off"
 enabled = true
