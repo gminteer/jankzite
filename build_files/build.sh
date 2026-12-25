@@ -123,6 +123,11 @@ dnf5 install -y\
     tealdeer
 dnf5 copr disable -y arcticlore/candy
 
+# Add lazyjournal
+dnf5 copr enable -y lazyjournal/lazyjournal
+dnf5 install -y lazyjournal
+dnf5 copr disable -y lazyjournal/lazyjournal
+
 # Add isd AppImage
 curl -L https://github.com/kainctl/isd/releases/download/latest/isd.x86_64-linux.AppImage --output /usr/bin/isd
 chmod +x /usr/bin/isd
