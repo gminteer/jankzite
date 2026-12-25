@@ -4,6 +4,9 @@ files = [
     "/usr/share/umbriel/effects/animation/reveal/effect.toml"
 ]
 
+[include.optional]
+files = ["~/.config/umbriel/noctalia.toml"]
+
 [general]
 autostart = ["noctalia", "fcitx5 -d"]
 honor_restored_maximize = true
