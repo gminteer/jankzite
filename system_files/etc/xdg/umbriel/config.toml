@@ -32,6 +32,8 @@ effect = "reveal"
 effect = "reveal"
 
 [keybinds]
+# Umbriel Config GUI keybind groups: {"groups":["Applications and session","Media, volume and brightness","Screenshot","Zoom","Focus and movement","Window state and layout","Workspaces","Scratchpad"],"assignments":{"XF86Tools":"Media, volume and brightness","Mod+Return":"Applications and session","Mod":"Applications and session","Mod+Q":"Applications and session","Mod+Escape":"Applications and session","Mod+Shift+Escape":"Applications and session","XF86AudioRaiseVolume":"Applications and session","XF86AudioLowerVolume":"Applications and session","XF86AudioMute":"Applications and session","XF86AudioPlay":"Applications and session","XF86AudioNext":"Applications and session","XF86AudioPrev":"Applications and session","XF86MonBrightnessUp":"Applications and session","XF86MonBrightnessDown":"Applications and session","Mod+S":"Screenshot","Mod+Shift+S":"Screenshot","Mod+Ctrl+S":"Screenshot","Mod+Ctrl+WheelUp":"Zoom","Mod+Ctrl+WheelDown":"Zoom","Mod+Left":"Focus and movement","Mod+Down":"Focus and movement","Mod+Up":"Focus and movement","Mod+Right":"Focus and movement","Mod+Shift+Left":"Focus and movement","Mod+Shift+Down":"Focus and movement","Mod+Shift+Up":"Focus and movement","Mod+Shift+Right":"Focus and movement","Mod+Shift+Comma":"Focus and movement","Mod+Shift+Period":"Focus and movement","Mod+T":"Window state and layout","Mod+Shift+T":"Window state and layout","Mod+P":"Window state and layout","Mod+M":"Window state and layout","Mod+F":"Window state and layout","Mod+Ctrl+F":"Window state and layout","Mod+Alt+F":"Window state and layout","Mod+R":"Window state and layout","Mod+Shift+R":"Window state and layout","Mod+Minus":"Window state and layout","Mod+Equal":"Window state and layout","Mod+Ctrl+Minus":"Window state and layout","Mod+Ctrl+Equal":"Window state and layout","Mod+Comma":"Window state and layout","Mod+Period":"Window state and layout","Mod+Ctrl+Comma":"Window state and layout","Mod+Ctrl+Period":"Window state and layout","Mod+W":"Window state and layout","Mod+Alt+Right":"Window state and layout","Mod+Alt+Left":"Window state and layout","Mod+WheelUp":"Window state and layout","Mod+WheelDown":"Window state and layout","Mod+O":"Window state and layout","Mod+1":"Workspaces","Mod+2":"Workspaces","Mod+3":"Workspaces","Mod+4":"Workspaces","Mod+5":"Workspaces","Mod+6":"Workspaces","Mod+7":"Workspaces","Mod+8":"Workspaces","Mod+9":"Workspaces","Mod+Shift+1":"Workspaces","Mod+Shift+2":"Workspaces","Mod+Shift+3":"Workspaces","Mod+Shift+4":"Workspaces","Mod+Shift+5":"Workspaces","Mod+Shift+6":"Workspaces","Mod+Shift+7":"Workspaces","Mod+Shift+8":"Workspaces","Mod+Shift+9":"Workspaces","Mod+Space":"Scratchpad","Mod+Shift+Space":"Scratchpad","Mod+Ctrl+Space":"Scratchpad","Mod+Tab":"Scratchpad"}}
+
 # Applications and session
 "Mod+Return" = { action = "spawn kitty", repeat = false }
 "Mod" = "spawn noctalia msg panel-toggle launcher"
@@ -39,9 +41,7 @@ effect = "reveal"
 "Mod+Escape" = "session-quit"
 "Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
 
-# Media, volume and brightness keys from any input device, routed through the
-# Noctalia shell so its OSDs show. Safe while the session is locked.
-# https://docs.noctalia.dev/noctalia/compositor-settings/umbriel
+# Media, volume and brightness
 "XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
 "XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
 "XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
@@ -50,27 +50,30 @@ effect = "reveal"
 "XF86AudioPrev" = { action = "spawn noctalia msg media previous", allow_when_locked = true }
 "XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
 "XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
+"XF86Tools" = { action = "spawn wpctl set-mute @DEFAULT_AUDIO_SOURCE@ 0", release = "spawn wpctl set-mute @DEFAULT_AUDIO_SOURCE@ 1", repeat = false }
 
 # Focus and movement
+"Mod+S" = "spawn noctalia msg screenshot-region"
+"Mod+Shift+S" = "spawn noctalia msg screenshot-window"
+"Mod+Ctrl+S" = "spawn noctalia msg screenshot-fullscreen pick"
+"Mod+Ctrl+WheelUp" = "zoom-in"
+
+"Mod+Ctrl+WheelDown" = "zoom-out"
 "Mod+Left" = "window-focus-left"
 "Mod+Down" = "window-focus-down"
 "Mod+Up" = "window-focus-up"
-"Mod+Right" = "window-focus-right"
 
+"Mod+Right" = "window-focus-right"
 "Mod+Shift+Left" = "column-move-left"
+
+# Screenshot
 "Mod+Shift+Down" = "window-move-down"
 "Mod+Shift+Up" = "window-move-up"
 "Mod+Shift+Right" = "column-move-right"
 
+# Window state and layout
 "Mod+Shift+Comma" = "window-move-to-output-left"
 "Mod+Shift+Period" = "window-move-to-output-right"
-
-# Screenshot
-"Mod+S" = "spawn noctalia msg screenshot-region"
-"Mod+Shift+S" = "spawn noctalia msg screenshot-window"
-"Mod+Ctrl+S" = "spawn noctalia msg screenshot-fullscreen pick"
-
-# Window state and layout
 "Mod+T" = { action = "window-toggle-floating", repeat = false }
 "Mod+Shift+T" = { action = "window-focus-switch-floating", repeat = false }
 "Mod+P" = { action = "window-toggle-pinned", repeat = false }
@@ -92,10 +95,9 @@ effect = "reveal"
 "Mod+Alt+Right" = "column-focus-tab-next"
 "Mod+Alt+Left" = "column-focus-tab-previous"
 "Mod+WheelUp" = "window-focus-left"
+
+# Magnify
 "Mod+WheelDown" = "window-focus-right"
-# Magnify the output under the pointer, following it.
-"Mod+Ctrl+WheelUp" = "zoom-in"
-"Mod+Ctrl+WheelDown" = "zoom-out"
 "Mod+O" = { action = "overview-toggle", repeat = false }
 
 # Workspaces
@@ -108,7 +110,6 @@ effect = "reveal"
 "Mod+7" = "workspace-switch 7 --create"
 "Mod+8" = "workspace-switch 8 --create"
 "Mod+9" = "workspace-switch 9 --create"
-
 "Mod+Shift+1" = "window-move-to-workspace 1 --create"
 "Mod+Shift+2" = "window-move-to-workspace 2 --create"
 "Mod+Shift+3" = "window-move-to-workspace 3 --create"
@@ -120,10 +121,11 @@ effect = "reveal"
 "Mod+Shift+9" = "window-move-to-workspace 9 --create"
 
 # Scratchpad
-"Mod+Shift+Space" = { action = "window-move-to-scratchpad", repeat = false }
 "Mod+Space" = "scratchpad-toggle"
+"Mod+Shift+Space" = { action = "window-move-to-scratchpad", repeat = false }
 "Mod+Ctrl+Space" = { action = "window-restore-from-scratchpad", repeat = false }
 "Mod+Tab" = "scratchpad-focus-next"
+
 
 [layout]
 mode = "scrolling" # "scrolling", "dwindle", "master", or "stacking".
