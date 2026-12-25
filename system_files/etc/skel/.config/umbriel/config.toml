@@ -1,5 +1,2 @@
 [include]
 files = ["/etc/xdg/umbriel/config.toml"]
-
-[include.optional]
-files = ["noctalia.toml"]
