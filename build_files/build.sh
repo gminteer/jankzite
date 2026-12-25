@@ -13,15 +13,29 @@ dnf5 config-manager setopt terra.enabled=1
 # Remove gnome shell, control center, ibus, mutter, nautilus, ptyxis, and rom properties
 dnf5 remove -y\
     gdm\
+    gnome-app-list\
+    gnome-bluetooth-libs\
     gnome-control-center\
+    gnome-menus\
+    gnome-online-accounts-libs\
+    gnome-remote-desktop\
+    gnome-search-yafti\
     gnome-session\
     gnome-session-wayland-session\
+    gnome-settings-daemon\
     gnome-shell\
+    gnome-shell-common\
+    gnome-user-docs\
+    gnome-user-share\
     ibus\
+    localsearch\
+    malcontent-control\
     mutter\
     nautilus\
     ptyxis\
-    rom-properties
+    rom-properties\
+    tinysparql\
+    xdg-desktop-portal-gnome
 
 # Add Noctalia shell and bonus bits
 dnf5 install -y\
