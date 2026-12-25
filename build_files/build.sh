@@ -197,7 +197,8 @@ rm -rf\
     /var/cache/*\
     /var/lib/dnf\
     /var/lib/rpm-state\
-    /var/log/*
+    /var/log/*\
+    /root/*
 
 # run container lint
 bootc container lint
