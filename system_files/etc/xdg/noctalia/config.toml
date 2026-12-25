@@ -10,7 +10,8 @@ enabled = [
     "0rz0rz0rz/umbriel-settings",
     "vn1k/cursor",
     "prponkshe/umbriel-displays",
-    "soul/umbriel-keybinds"
+    "soul/umbriel-keybinds",
+    "thaer99ob/default-apps"
 ]
 
 [plugin_settings."nzlov/daily-wallpaper"]
