@@ -206,6 +206,7 @@ PY
 
 # cleanup
 dnf5 clean all
+fc-cache -f
 rm -rf\
     /boot/extlinux\
     /run/dnf\
