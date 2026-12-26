@@ -25,19 +25,17 @@ Halfway reasonable global configs should be provided for everything, missing def
 
 - The system umbriel config includes `~/.config/umbriel/noctalia.toml` if it exists, so don't include it in your local umbriel config if you're including the system config
 
-- I injected a font config at priority "1 higher than it should be" to set default `sans`, `serif`, and `mono` fonts (`/etc/fonts/conf.d/70-default-generic-fonts.conf`). Default `sans` is `Adwaita Sans`, `serif` is `Noto Serif` (because I don't have a license to ship `Book Antiqua`), and `mono` is `CaskaydiaCove Nerd Font`
+- I injected a font config at priority "1 higher than it should be" to set default `sans`, `serif`, and `monospace` fonts (`/etc/fonts/conf.d/70-default-generic-fonts.conf`). Default `sans` is `Adwaita Sans`, `serif` is `Noto Serif` (because I don't have a license to ship `Book Antiqua`), and `monospace` is `Cascadia Code NF`
 
 - Since I'm not building installer ISOs, rebasing will likely result in homedirs with some unneeded / stale config files. More importantly, you don't automatically get files from `/etc/skel`. Manual homedir janitorial work is recommended. Running `super` + `/apps` to set default apps is also recommended.
-
-- There's something I haven't figured out in my qt6ct-kde setup and QT apps don't get the color theme applied until you manually do it in qt6ct.
 
 - The system is rigged to run fish instead of bash if bash is being run as an interactive session by UID 1000, set DONT_FISH to anything in your environment to bypass it (`/etc/profile.d/ZZ-go-fish.sh`)
 
 - Starship doesn't actually support xdg config dirs, so if you want to customize your starship prompt, make sure to unset `STARSHIP_CONFIG` in your `~/.config/fish/config.fish`.
 
-- There's a oneshot script that pokes holes in the flatpak default sandbox in the hopes of exposing theme data to flatpak apps, and another one that removes a couple of the default `bazzite-gnome` flatpaks (most importantly the gnome editor gets dropped and the [Kate](https://apps.kde.org/kate/) flatpak gets installed and given host fs access)
+- There's a oneshot script that pokes holes in the flatpak default sandbox in the hopes of exposing theme data to flatpak apps, and another one that removes some of the superfluous GNOME flatpaks (org.gnome.NautilusPreviewer page.tesk.Refine, com.mattjakeman.ExtensionManager, org.gnome.Weather, and org.gnome.Calendar)
 
-- There's no noctalia/umbriel widget for setting idle timeouts. The default config shuts off the screen after 5 minutes of inactivity.
+- There's no noctalia widget for setting idle timeouts. The default config shuts off the screen after 5 minutes of inactivity. Configure your idle to lockscreen / idle to screen off parameters with a text editor in your `~/.config/noctalia/config.toml` like a proper nerd.
 
 ## Other notes
 

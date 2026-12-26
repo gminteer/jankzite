@@ -54,7 +54,7 @@ dnf5 install -y\
     python3-wand
 
 # win2xcur needed for cursor plugin
-# doing it the sloppy way, it's bad, but I don't think it'll cause any problems
+# slopping into system python libraries is bad, but it should be fine in this case.
 pip install --prefix=/usr --break-system-packages win2xcur
 
 # Add qt6ct-kde
@@ -168,7 +168,7 @@ ln -s /usr/libexec/oo7-daemon /usr/bin/oo7-daemon
 # switch display manager to greetd
 systemctl enable greetd.service
 
-# generate initial setup and move to /usr
+# generate initial noctalia-greeter setup and move to /usr
 noctalia-greeter-apply-appearance --setup-system
 rm /var/lib/noctalia-greeter/greeter.toml
 mv /var/lib/noctalia-greeter/sync.toml /usr/share/noctalia-greeter
