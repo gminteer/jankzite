@@ -31,9 +31,9 @@ Halfway reasonable global configs should be provided for everything, missing def
 
 - The system is rigged to run fish instead of bash if bash is being run as an interactive session by UID 1000, set DONT_FISH to anything in your environment to bypass it (`/etc/profile.d/ZZ-go-fish.sh`)
 
-- Starship doesn't actually support xdg config dirs, so if you want to customize your starship prompt, make sure to unset `STARSHIP_CONFIG` in your `~/.config/fish/config.fish`.
+- Starship doesn't actually support xdg config dirs, so if you want to customize your starship prompt, make sure to `set -e STARSHIP_CONFIG` in your `~/.config/fish/config.fish`.
 
-- There's a oneshot script that pokes holes in the flatpak default sandbox in the hopes of exposing theme data to flatpak apps, and another one that removes some of the superfluous GNOME flatpaks (org.gnome.NautilusPreviewer page.tesk.Refine, com.mattjakeman.ExtensionManager, org.gnome.Weather, and org.gnome.Calendar)
+- There's a oneshot script that pokes holes in the flatpak default sandbox in the hopes of exposing theme data to flatpak apps, and another one that removes some of the superfluous preinstalled GNOME flatpaks (org.gnome.NautilusPreviewer, page.tesk.Refine, com.mattjakeman.ExtensionManager, org.gnome.Weather, and org.gnome.Calendar)
 
 - There's no noctalia widget for setting idle timeouts. The default config shuts off the screen after 5 minutes of inactivity. Configure your idle to lockscreen / idle to screen off parameters with a text editor in your `~/.config/noctalia/config.toml` like a proper nerd.
 
