@@ -1,14 +1,18 @@
 [Unit]
-Description=Poke holes in flatpak sandbox so apps can see theme data
+Description=Mess with flatpak defaults to expose theme info to flatpaks
 After=local-fs.target
 ConditionPathExists=!/var/lib/jankzite-flatpak-theme-overrides.done
 
 [Service]
 Type=oneshot
-ExecStart=flatpak override --system --filesystem=/usr/local/share/icons:ro
+ExecStart=flatpak override --system --env=QT_QPA_PLATFORMTHEME=kde
+ExecStart=flatpak override --system --env=QT_STYLE_OVERRIDE=breeze
+ExecStart=flatpak override --system --env=XDG_CONFIG_DIRS=/app/etc/xdg:/etc/xdg:/run/host/etc/xdg
 ExecStart=flatpak override --system --filesystem=xdg-data/themes:ro
+ExecStart=flatpak override --system --filesystem=xdg-data/color-schemes:ro
 ExecStart=flatpak override --system --filesystem=xdg-config/gtk-4.0:ro
 ExecStart=flatpak override --system --filesystem=xdg-config/gtk-3.0:ro
+ExecStart=flatpak override --system --filesystem=xdg-config/kdeglobals:ro
 ExecStartPost=/usr/bin/touch /var/lib/jankzite-flatpak-theme-overrides.done
 RemainAfterExit=yes
 
