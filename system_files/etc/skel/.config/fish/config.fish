@@ -1,0 +1,1 @@
+set -e STARSHIP_CONFIG
