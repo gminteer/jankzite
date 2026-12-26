@@ -34,6 +34,7 @@ dnf5 remove -y\
     nautilus\
     ptyxis\
     rom-properties\
+    rom-properties-common\
     tinysparql\
     xdg-desktop-portal-gnome
 
