@@ -1,6 +1,10 @@
 [session]
 default="Umbriel"
 
+[appearance]
+scheme="Gruvbox"
+theme_mode="dark"
+
 [appearance.wallpaper]
 path="/usr/share/backgrounds/convergence.jxl"
 fill_mode="crop"
