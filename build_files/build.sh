@@ -62,6 +62,9 @@ dnf5 copr enable -y duxlabs/dux-repo
 dnf5 install -y qt6ct-kde
 dnf5 copr disable -y duxlabs/dux-repo
 
+# Install breeze qt6 app style
+dnf5 install -y plasma-breeze-qt6
+
 # Add fcitx5
 dnf5 install -y --setopt=install_weak_deps=False fcitx5-mozc fcitx5-configtool
 
