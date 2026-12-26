@@ -5,7 +5,7 @@ ConditionPathExists=!/var/lib/jankzite-flatpak-theme-overrides.done
 
 [Service]
 Type=oneshot
-ExecStart=flatpak override --system --env=QT_QPA_PLATFORMTHEME=kde
+ExecStart=flatpak override --system --env=QT_QPA_PLATFORMTHEME=kde:gtk3
 ExecStart=flatpak override --system --env=QT_STYLE_OVERRIDE=breeze
 ExecStart=flatpak override --system --env=XDG_CONFIG_DIRS=/app/etc/xdg:/etc/xdg:/run/host/etc/xdg
 ExecStart=flatpak override --system --filesystem=xdg-data/themes:ro
