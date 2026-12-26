@@ -1,6 +1,6 @@
 auth        substack            password-auth
 auth        include             postlogin
-auth        optionalpam_oo7.so  auto_start
+auth        optional            pam_oo7.so auto_start
 
 account     required            pam_nologin.so
 account     include             password-auth
