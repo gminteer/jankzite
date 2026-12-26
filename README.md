@@ -15,9 +15,9 @@ Then a bunch of stuff gets added:
 - kitty
 - terminal bling (atuin, bat, bat-extras, cowsay, dysk, eza, fd-find, fortune, fzf, inxi, micro, ripgrep, starship, television, ugrep, zoxide, lolcrab, tealdeer, lazyjournal, snitch, isd)
 - Gruvbox-Plus icons
-- CaskaydiaCove Nerd Font
+- Cascadia Code NF
 
-Halfway reasonable global configs are provided for most things.
+Halfway reasonable global configs should be provided for everything, missing default configs are definitely a bug.
 
 ## Janky things
 
@@ -37,7 +37,11 @@ Halfway reasonable global configs are provided for most things.
 
 - There's a oneshot script that pokes holes in the flatpak default sandbox in the hopes of exposing theme data to flatpak apps, and another one that removes a couple of the default `bazzite-gnome` flatpaks (most importantly the gnome editor gets dropped and the [Kate](https://apps.kde.org/kate/) flatpak gets installed and given host fs access)
 
+- There's no noctalia/umbriel widget for setting idle timeouts. The default config shuts off the screen after 5 minutes of inactivity.
+
 ## Other notes
+
+- oo7 is installed and hooked into greetd for secret storage.
 
 - Default input mode: `right-alt` is set to compose, fcitx5 runs at login, and `mozc` is enabled by default. This means pressing ctrl+space with a focused text input field will flip between latin / romaji input, and pressing `right-alt`, `$MODIFIER`, `$BASE_CHAR` in sequence will get you [all sorts of wacky glyphs](https://en.wikipedia.org/wiki/Compose_key).
 
@@ -54,3 +58,5 @@ Things that should probably happen:
 - rebrand it so it stops identifying as "Bazzite"
 
 - inject my dotfiles and general styles into /etc/skel amd /etc/xdg
+
+- write some kind of onboarding script to push default user configs to rebased user accounts
