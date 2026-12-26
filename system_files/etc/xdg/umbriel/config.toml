@@ -169,6 +169,20 @@ default_position = { x = 0, y = 0, anchor = "bottom_right" }
 default_focused = false
 default_pinned = true
 
+[[window_rule]]
+match.app_id = "^org\\.fcitx\\.fcitx5-config-qt$"
+default_floating = true
+
+[[window_rule]]
+match.app_id = "^ivia$"
+default_floating = true
+
+[[window_rule]]
+match.app_id = "^virt-manager$"
+default_maximize = true
+default_scrolling_column = "vmm"
+default_column_display = "tabbed"
+
 [[layer_rule]]
 match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd|desktop-widget-[^\"]*)$"
 blur = true
