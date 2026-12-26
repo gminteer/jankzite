@@ -5,7 +5,8 @@ ConditionPathExists=!/var/lib/jankzite-flatpak-cleanup.done
 
 [Service]
 Type=oneshot
-ExecStart=/usr/bin/flatpak uninstall -y --system --noninteractive org.gnome.NautilusPreviewer page.tesk.Refine com.mattjakeman.ExtensionManager org.gnome.Weather org.gnome.Calendar
+ExecStart=/usr/bin/flatpak uninstall -y --system --noninteractive org.gnome.NautilusPreviewer page.tesk.Refine com.mattjakeman.ExtensionManager org.gnome.Weather org.gnome.Calendar org.gnome.Contacts
+ExecStart=/usr/bin/flatpak install -y --system --noninteractive dev.vencord.Vesktop
 ExecStartPost=/usr/bin/touch /var/lib/jankzite-flatpak-cleanup.done
 RemainAfterExit=yes
 
