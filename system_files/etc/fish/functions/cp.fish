@@ -1,3 +1,3 @@
-function cp --description 'alias cp cp -v'
+function cp --description 'default to verbose cp'
     command cp -v $argv
 end

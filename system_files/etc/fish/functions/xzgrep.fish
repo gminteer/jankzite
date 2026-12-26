@@ -1,3 +1,3 @@
 function xzgrep --wraps='ug -z' --description 'alias xzgrep ug -z'
-    ug -z $argv
+    command ug -z $argv
 end
