@@ -218,7 +218,7 @@ rm -rf\
     /var/lib/dnf\
     /var/lib/rpm-state\
     /var/log/*\
-    /root/*
+    /root/* /root/.*
 
 # run container lint
 bootc container lint
