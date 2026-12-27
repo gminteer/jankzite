@@ -21,9 +21,14 @@ for app in "${REMOVE_LIST[@]}"; do
 done
 
 ADD_LIST=(
+    com.vysp3r.ProtonPlus
+    com.github.Matoking.protontricks
+    com.github.tchx84.Flatseal
     dev.vencord.Vesktop
     it.mijorus.gearlever
     com.ranfdev.DistroShelf
+    io.missioncenter.MissionCenter
+    org.fedoraproject.MediaWriter
     org.gnome.Characters
     org.gnome.Evince
     org.gnome.FileRoller
