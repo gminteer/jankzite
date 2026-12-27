@@ -18,7 +18,18 @@ Then a bunch of stuff gets added:
 - Cascadia Code NF
 - (hopefully sane) global default config
 
-On first boot there's a oneshot service (see `/usr/libexec/unjank_flatpaks.sh` for details) that will remove pretty much all of the KDE bazzite pre-installed flatpaks and several of the GNOME pre-installed flatpaks, then install the Jankzite flatpak list.
+On first boot there's a oneshot service (see `/usr/libexec/unjank_flatpaks.sh` for details) that will remove pretty much all of the KDE bazzite pre-installed flatpaks and several of the GNOME pre-installed flatpaks, then install the Jankzite flatpak default set:
+
+- Flatseal
+- Proton Tricks
+- ProtonPlus
+- Vesktop
+- Gear Lever
+- Distro Shelf
+- GNOME archive tool, text editor, image viewer, audio player, video player, PDF viewer, character map, font viewer, log viewer, disk usage analyzer, clock
+- Mission Center
+- Virtual Machine Manager
+- Fedora Media Writer
 
 ## Janky things
 
@@ -58,12 +69,18 @@ Things that should probably happen:
   - styled qt and kde apps, including flatpaks
   - set a couple of useful umbriel window rules
 
+- make sure theme application is consistent across
+  - local GTK/QtWidget/QML apps
+  - GTK/QtWidget/QML flatpaks
+  - supported CLI tools
+
 - rebrand it so it stops identifying as "Bazzite"
 
-- inject my dotfiles and general styles into /etc/skel amd /etc/xdg
+- continue to inflict my styles upon the system
 
-- write some kind of onboarding script to push default user configs to rebased user accounts
+- see how easy it'd be to preconfigure vscode and discord to pick up on the theme engine. vesktop looks like it requires a login before the files that i'd need to modify to enable the noctalia theme exist.
 
 - write some noctalia plugins to integrate system better
   - providers for bazaar / portal entries / ujust scripts?
   - maybe a widget that talks to bazzite updater?
+  -
