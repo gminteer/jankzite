@@ -56,8 +56,8 @@ umbriel_audio_provider_enabled = true
 builtin = "Gruvbox"
 
 [theme.templates]
-builtin_ids = ["btop", "gtk3", "gtk4", "kitty", "luciole", "qt", "umbriel"]
-community_ids = ["fastfetch", "bat", "eza", "fzf", "starship"]
+builtin_ids = ["btop", "gtk3", "gtk4", "kcolorscheme", "kitty", "luciole", "qt", "umbriel"]
+community_ids = ["fastfetch", "bat", "eza", "fzf", "micro", "starship"]
 
 [wallpaper.default]
 path = "/usr/share/backgrounds/convergence.jxl"
