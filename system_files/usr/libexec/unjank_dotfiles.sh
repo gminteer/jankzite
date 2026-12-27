@@ -64,7 +64,7 @@ SHARE_CRUFT=(
     org.gnome.Ptyxis
 )
 for file in "${SHARE_CRUFT[@]}"; do
-    path="$HOME/.config/$file"
+    path="$HOME/.local/share/$file"
     if [ -e "$path" ]; then
         mv "$path" ~/backup/.local/share/
     fi
