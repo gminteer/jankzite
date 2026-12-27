@@ -57,7 +57,7 @@ builtin = "Gruvbox"
 
 [theme.templates]
 builtin_ids = ["btop", "gtk3", "gtk4", "kcolorscheme", "kitty", "luciole", "qt", "umbriel"]
-community_ids = ["fastfetch", "bat", "eza", "fzf", "micro", "starship"]
+community_ids = ["discord", "vscode", "fastfetch", "bat", "eza", "fzf", "micro", "starship"]
 
 [wallpaper.default]
 path = "/usr/share/backgrounds/convergence.jxl"
