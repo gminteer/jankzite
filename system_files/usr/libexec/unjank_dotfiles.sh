@@ -7,6 +7,8 @@ mkdir -p ~/backup/.local/share
 mkdir -p ~/backup/.config # Just in case there's no .config folder in /etc/skel
 rsync -av --backup --backup-dir=~/backup/ /etc/skel/ ~/
 cp /etc/xdg/starship.toml ~/.config/
+mkdir -p ~/.config/kitty
+cp /etc/xdg/kitty/kitty.conf ~/.config/kitty
 
 # Install cursor plugin dependency
 pip install --user win2xcur
