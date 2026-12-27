@@ -8,6 +8,7 @@ Type=oneshot
 ExecStart=flatpak override --system --env=QT_QPA_PLATFORMTHEME=kde:gtk3
 ExecStart=flatpak override --system --env=QT_STYLE_OVERRIDE=breeze
 ExecStart=flatpak override --system --env=XDG_CONFIG_DIRS=/app/etc/xdg:/etc/xdg:/run/host/etc/xdg
+ExecStart=flatpak override --system --env=XDG_DATA_DIRS=/app/share:/usr/share:/run/host/usr/share
 ExecStart=flatpak override --system --filesystem=xdg-data/themes:ro
 ExecStart=flatpak override --system --filesystem=xdg-data/color-schemes:ro
 ExecStart=flatpak override --system --filesystem=xdg-config/gtk-4.0:ro

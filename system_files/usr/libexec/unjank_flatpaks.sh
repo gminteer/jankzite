@@ -2,7 +2,7 @@
 
 set -ouex pipefail
 
-REMOVE_LIST = (
+REMOVE_LIST=(
     org.gnome.NautilusPreviewer
     page.tesk.Refine
     com.mattjakeman.ExtensionManager
@@ -20,7 +20,7 @@ for app in "${REMOVE_LIST[@]}"; do
     /usr/bin/flatpak info "$app" &>/dev/null && /usr/bin/flatpak uninstall -y --system --noninteractive "$app"
 done
 
-ADD_LIST = (
+ADD_LIST=(
     dev.vencord.Vesktop
     it.mijorus.gearlever
     com.ranfdev.DistroShelf

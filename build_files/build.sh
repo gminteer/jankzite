@@ -54,10 +54,6 @@ dnf5 install -y\
     python3-tomlkit\
     python3-wand
 
-# win2xcur needed for cursor plugin
-# slopping into system python libraries is bad, but it should be fine in this case.
-pip install --prefix=/usr --break-system-packages win2xcur
-
 # Add qt6ct-kde
 dnf5 copr enable -y duxlabs/dux-repo
 dnf5 install -y qt6ct-kde
@@ -68,6 +64,9 @@ dnf5 install -y plasma-breeze-qt6
 
 # Add fcitx5
 dnf5 install -y --setopt=install_weak_deps=False fcitx5-mozc fcitx5-configtool
+# Remove fcitx5-configtool from application list
+rm /usr/share/applications/fcitx5-configtool.desktop
+rm /usr/share/applications/kbd-layout-viewer5.desktop
 
 # Add CaskaydiaCove Nerd Font
 dnf5 install -y cascadia-code-nf-fonts cascadia-mono-nf-fonts

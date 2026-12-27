@@ -1,11 +1,9 @@
 [include]
 files = [
     "/usr/share/umbriel/effects/border/pulse/effect.toml",
-    "/usr/share/umbriel/effects/animation/reveal/effect.toml"
+    "/usr/share/umbriel/effects/animation/reveal/effect.toml",
+    "/etc/xdg/umbriel/noctalia.toml"
 ]
-
-[include.optional]
-files = ["~/.config/umbriel/noctalia.toml"]
 
 [general]
 autostart = ["noctalia", "fcitx5 -d"]

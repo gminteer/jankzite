@@ -8,6 +8,9 @@ mkdir -p ~/backup/.config # Just in case there's no .config folder in /etc/skel
 rsync -av --backup --backup-dir=~/backup/ /etc/skel/ ~/
 cp /etc/xdg/starship.toml ~/.config/
 
+# Install cursor plugin dependency
+pip install --user win2xcur
+
 # Clean up likely cruft
 CFG_CRUFT=(
     evolution
@@ -39,8 +42,9 @@ CFG_CRUFT=(
     gnome-initial-setup-done
 )
 for file in "${CFG_CRUFT[@]}"; do
-    if [ -e "$file" ]; then
-        mv "~/.config/$file" ~/backup/.config/
+    path="$HOME/.config/$file"
+    if [ -e "$path" ]; then
+        mv "$path" ~/backup/.config/
     fi
 done
 
@@ -60,7 +64,8 @@ SHARE_CRUFT=(
     org.gnome.Ptyxis
 )
 for file in "${SHARE_CRUFT[@]}"; do
-    if [ -e "$file" ]; then
-        mv "~/.local/share/$file" ~/backup/.local/share/
+    path="$HOME/.config/$file"
+    if [ -e "$path" ]; then
+        mv "$path" ~/backup/.local/share/
     fi
 done

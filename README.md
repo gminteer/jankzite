@@ -24,11 +24,9 @@ On first boot there's a oneshot service (see `/usr/libexec/unjank_flatpaks.sh` f
 
 - Templating is turned on out of the box for everything supported and shipped, but in most cases you'll need to create local versions of config files and/or take some additional steps to get it working. See the links in the templates section of noctalia control center for details.
 
-- The system umbriel config includes `~/.config/umbriel/noctalia.toml` if it exists, so don't include it in your local umbriel config if you're including the system config
-
 - I injected a font config at priority "1 higher than it should be" to set default `sans`, `serif`, and `monospace` fonts (`/etc/fonts/conf.d/70-default-generic-fonts.conf`). Default `sans` is `Adwaita Sans`, `serif` is `Noto Serif` (because I don't have a license to ship `Book Antiqua`), and `monospace` is `Cascadia Code NF`
 
-- Since I'm not building installer ISOs, rebasing will likely result in homedirs with some unneeded / stale config files. More importantly, you don't automatically get files from `/etc/skel`. Manual homedir janitorial work is recommended. Running `super` + `/apps` to set default apps is also recommended.
+- Since I'm not building installer ISOs, rebasing will likely result in homedirs with some unneeded / stale config files. More importantly, you don't automatically get files from `/etc/skel`. Manual homedir janitorial work is recommended. Running `super` + `/apps` to set default apps is also recommended. A very experimental script to automate the cleanup is in `/usr/libexec/unjank_dotfiles.sh`, not recommended if your system is lived in and not an instant swap from freshly installed mainline Bazzite, but won't actually delete anything (it'll move cruft to `~/backup`)
 
 - The system is rigged to run fish instead of bash if bash is being run as an interactive session by UID 1000, set DONT_FISH to anything in your environment to bypass it (`/etc/profile.d/ZZ-go-fish.sh`)
 
