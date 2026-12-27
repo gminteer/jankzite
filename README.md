@@ -83,4 +83,3 @@ Things that should probably happen:
 - write some noctalia plugins to integrate system better
   - providers for bazaar / portal entries / ujust scripts?
   - maybe a widget that talks to bazzite updater?
-  -

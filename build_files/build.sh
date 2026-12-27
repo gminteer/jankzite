@@ -199,7 +199,7 @@ python3 - <<'PY'
 import json
 p = "/etc/containers/policy.json"
 policy = json.load(open(p))
-policy["transports"].setdefault("docker", {})["ghcr.io/gminteer/jankzite"] = [{
+policy["transports"].setdefault("docker", {})["ghcr.io/jankzone/jankzite"] = [{
     "type": "sigstoreSigned",
     "keyPaths": ["/etc/pki/containers/jankzite.pub"],
     "signedIdentity": {"type": "matchRepository"},
