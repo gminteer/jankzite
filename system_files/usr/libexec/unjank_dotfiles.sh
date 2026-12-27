@@ -10,13 +10,13 @@ rsync -av --backup --backup-dir=~/backup/ /etc/skel/ ~/
 # Move out likely config cruft, gnome flavored
 GNOME_CFG_CRUFT=(evolution goa-1.0 gsconnect ibus nautilus mimeapps.list gnome-initial-setup-done)
 for file in "${GNOME_CFG_CRUFT[@]}"; do
-    mv "$file" ~/backup/.config/
+    mv "~/.config/$file" ~/backup/.config/
 done
 
 
 GNOME_SHARE_CRUFT=(evolution gnome-settings-daemon gnome-shell ibus-typing-booster nautilus nautilus-python org.gnome.Ptyxis)
 for file in "${GNOME_SHARE_CRUFT[@]}"; do
-    mv "$file" ~/backup/.local/share
+    mv "~/.local/share/$file" ~/backup/.local/share/
 done
 
 cp /etc/xdg/starship.toml ~/.config/
