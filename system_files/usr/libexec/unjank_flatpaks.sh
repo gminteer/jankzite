@@ -24,6 +24,17 @@ ADD_LIST = (
     dev.vencord.Vesktop
     it.mijorus.gearlever
     com.ranfdev.DistroShelf
+    org.gnome.Characters
+    org.gnome.Evince
+    org.gnome.FileRoller
+    org.gnome.Logs
+    org.gnome.Loupe
+    org.gnome.Music
+    org.gnome.Showtime
+    org.gnome.TextEditor
+    org.gnome.baobab
+    org.gnome.font-viewer
+    org.virt_manager.virt-manager
 )
 
 for app in "${ADD_LIST[@]}"; do
