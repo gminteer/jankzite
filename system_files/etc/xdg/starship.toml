@@ -10,9 +10,9 @@ $conda\
 $pixi\
 [](bg:yellow fg:red)\
 $username\
-[](bg:peach fg:yellow)\
+[](bg:green fg:yellow)\
 $directory\
-[](fg:peach)\
+[](fg:green)\
 $fill\
 ([](fg:cyan)\
 $git_branch\
@@ -68,7 +68,7 @@ style_root = "bg:yellow fg:black"
 format = '[ $user ]($style)'
 
 [directory]
-style = "bg:peach fg:black"
+style = "bg:green fg:black"
 format = "[ $path ]($style)"
 truncation_length = 3
 truncation_symbol = "…/"
@@ -97,57 +97,57 @@ format = '[[($all_status$ahead_behind )](fg:black bg:cyan)]($style)'
 
 [nodejs]
 symbol = ""
-style = "bg:blue fg white"
+style = "bg:blue fg:black"
 format = '[[ $symbol( $version) ](fg:black bg:blue)]($style)'
 
 [c]
 symbol = ""
-style = "bg:blue fg white"
+style = "bg:blue fg:black"
 format = '[[ $symbol( $version) ](fg:black bg:blue)]($style)'
 
 [cpp]
 symbol = ""
-style = "bg:blue fg white"
+style = "bg:blue fg:black"
 format = '[[ $symbol( $version) ](fg:black bg:blue)]($style)'
 
 [rust]
 symbol = ""
-style = "bg:blue fg white"
+style = "bg:blue fg:black"
 format = '[[ $symbol( $version) ](fg:black bg:blue)]($style)'
 
 [golang]
 symbol = ""
-style = "bg:blue fg white"
+style = "bg:blue fg:black"
 format = '[[ $symbol( $version) ](fg:black bg:blue)]($style)'
 
 [php]
 symbol = ""
-style = "bg:blue fg white"
+style = "bg:blue fg:black"
 format = '[[ $symbol( $version) ](fg:black bg:blue)]($style)'
 
 [java]
 symbol = ""
-style = "bg:blue fg white"
+style = "bg:blue fg:black"
 format = '[[ $symbol( $version) ](fg:black bg:blue)]($style)'
 
 [kotlin]
 symbol = ""
-style = "bg:blue fg white"
+style = "bg:blue fg:black"
 format = '[[ $symbol( $version) ](fg:black bg:blue)]($style)'
 
 [haskell]
 symbol = ""
-style = "bg:blue fg white"
+style = "bg:blue fg:black"
 format = '[[ $symbol( $version) ](fg:black bg:blue)]($style)'
 
 [python]
 symbol = ""
-style = "bg:blue fg white"
+style = "bg:blue fg:black"
 format = '[[ $symbol( $version) ](fg:black bg:blue)]($style)'
 
 [docker_context]
 symbol = ""
-style = "bg:blue fg white"
+style = "bg:blue fg:black"
 format = '[[ $symbol( $context) ](fg:black bg:cyan)]($style)'
 
 [conda]
