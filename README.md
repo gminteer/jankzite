@@ -16,8 +16,9 @@ Then a bunch of stuff gets added:
 - terminal bling (atuin, bat, bat-extras, cowsay, dysk, eza, fd-find, fortune, fzf, inxi, micro, ripgrep, starship, television, ugrep, zoxide, lolcrab, tealdeer, lazyjournal, snitch, isd)
 - Gruvbox-Plus icons
 - Cascadia Code NF
+- (hopefully sane) global default config
 
-Halfway reasonable global configs should be provided for everything, missing default configs are definitely a bug.
+On first boot there's a oneshot service (see `/usr/libexec/unjank_flatpaks.sh` for details) that will remove pretty much all of the KDE bazzite pre-installed flatpaks and several of the GNOME pre-installed flatpaks, then install the Jankzite flatpak list.
 
 ## Janky things
 
@@ -33,7 +34,7 @@ Halfway reasonable global configs should be provided for everything, missing def
 
 - Starship doesn't actually support xdg config dirs, so if you want to customize your starship prompt, make sure to `set -e STARSHIP_CONFIG` in your `~/.config/fish/config.fish`.
 
-- There's a oneshot script that pokes holes in the flatpak default sandbox in the hopes of exposing theme data to flatpak apps, and another one that removes some of the superfluous preinstalled GNOME flatpaks (org.gnome.NautilusPreviewer, page.tesk.Refine, com.mattjakeman.ExtensionManager, org.gnome.Weather, org.gnome.Calendar, org.gnome.Contacts)
+- There's a oneshot script that pokes holes in the flatpak default sandbox in the hopes of exposing theme data to flatpak apps
 
 - There's no noctalia widget for setting idle timeouts. The default config shuts off the screen after 5 minutes of inactivity. Configure your idle to lockscreen / idle to screen off parameters with a text editor in your `~/.config/noctalia/config.toml` like a proper nerd.
 
@@ -41,7 +42,7 @@ Halfway reasonable global configs should be provided for everything, missing def
 
 - oo7 is installed and hooked into greetd for secret storage.
 
-- Default input mode: `right-alt` is set to compose, fcitx5 runs at login, and `mozc` is enabled by default. This means pressing ctrl+space with a focused text input field will flip between latin / romaji input, pressing `super+~` will show fcitx's quick phrase tool (emoji picker), and pressing `right-alt`, `$MODIFIER`, `$BASE_CHAR` in sequence will get you [all sorts of wacky glyphs](https://en.wikipedia.org/wiki/Compose_key).
+- Default input mode: `right-alt` is set to compose, fcitx5 runs at login, and `mozc` is enabled by default. This means pressing ctrl+space with a focused text input field will flip between latin / romaji input, pressing `super+grave` will show fcitx's quick phrase tool (emoji picker), and pressing `right-alt`, `$MODIFIER`, `$BASE_CHAR` in sequence will get you [all sorts of wacky glyphs](https://en.wikipedia.org/wiki/Compose_key).
 
 - I didn't add a panel button for the default apps plugin, because it adds a launcher provider so you can get to it by hitting super, then typing '/apps'
 
@@ -51,10 +52,20 @@ Halfway reasonable global configs should be provided for everything, missing def
 
 Things that should probably happen:
 
-- make sure the template has all the configuration needed so that the user gets dropped into noctalia shell with reasonable defaults
+- ~~make sure the template has all the configuration needed so that the user gets dropped inato noctalia shell with reasonable defaults~~. Reasonably close to complete:
+  - themed noctalia-greeter with convergence background
+  - themed noctalia environment with umbriel color sync
+  - enabled templating for supported apps
+  - enabled and configured useful widgets
+  - styled qt and kde apps, including flatpaks
+  - set a couple of useful umbriel window rules
 
 - rebrand it so it stops identifying as "Bazzite"
 
 - inject my dotfiles and general styles into /etc/skel amd /etc/xdg
 
 - write some kind of onboarding script to push default user configs to rebased user accounts
+
+- write some noctalia plugins to integrate system better
+  - providers for bazaar / portal entries / ujust scripts?
+  - maybe a widget that talks to bazzite updater?
