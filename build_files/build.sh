@@ -2,7 +2,7 @@
 
 set -ouex pipefail
 
-/ctx/01-base-setup.sh
+/ctx/01-base-cfg.sh
 /ctx/02-degnome.sh
 /ctx/03-desktop-core.sh
 /ctx/04-cli-bling.sh
