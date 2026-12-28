@@ -30,7 +30,7 @@ cat >/usr/share/ublue-os/image-info.json <<EOF
 {
     "image-name": "$IMAGE_NAME",
     "image-vendor": "$REPO_ORGANIZATION",
-    "image-ref": "ostree-image-signed:docker://ghcr.io/$REPO_ORGANIZATION/$IMAGE_NAME:$IMAGE_TAG"
+    "image-ref": "ostree-image-signed:docker://ghcr.io/$REPO_ORGANIZATION/$IMAGE_NAME:$IMAGE_TAG",
     "image-tag": "$IMAGE_TAG",
     "image-branch": "main",
     "base-image-name": "silverblue",
