@@ -5,13 +5,32 @@ set -ouex pipefail
 # Copy /etc/skel to homedir without clobbering existing files
 mkdir -p ~/backup/.local/share
 mkdir -p ~/backup/.config # Just in case there's no .config folder in /etc/skel
-rsync -av --backup --backup-dir=~/backup/ /etc/skel/ ~/
-rsync -v --backup --backup-dir=~/backup/ /etc/xdg/starship.toml ~/.config/
 mkdir -p ~/.config/kitty
-rsync -v --backup --backup-dir=~/backup/ /etc/xdg/kitty/kitty.conf ~/.config/kitty/
+
+COPY="rsync -v --backup --backup-dir=~/backup/"
+
+$COPY -a /etc/skel/ ~/
+$COPY -a --exclude=noctalia.toml /etc/xdg/umbriel ~/.config
+$COPY /etc/xdg/starship.toml ~/.config/
+$COPY /etc/xdg/kitty/kitty.conf ~/.config/kitty/
+
+cat << 'EOF' >> ~/.local/state/noctalia/settings.toml
+
+[plugin_settings."soul/umbriel-keybinds"]
+config_path = "~/.config/umbriel/keybinds.toml"
+
+EOF
 
 # Install noctalia vscode theme
 code --install-extension Noctalia.noctaliatheme --force
+if [ -f ~/.config/Code/User/settings.json ]; then
+    jq '."workbench.colorTheme" = "NoctaliaTheme"' ~/.config/Code/User/settings.json > /tmp/settings.json
+    mkdir -p ~/backup/.config/Code/User
+    mv ~/.config/Code/User/settings.json ~/backup/.config/Code/User/
+    mv /tmp/settings.json ~/.config/Code/User/
+else
+    echo '{"workbench.colorTheme" = "NoctaliaTheme"}' > ~/.config/Code/User/settings.json
+fi
 
 # Install cursor plugin dependency
 pip install --user win2xcur
