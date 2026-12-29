@@ -7,8 +7,13 @@ set -xeuo pipefail
 dnf5 remove -y\
     gdm\
     gnome-app-list\
+    gnome-autoar\
     gnome-bluetooth-libs\
+    gnome-color-manager\
     gnome-control-center\
+    gnome-control-center-files\
+    gnome-epub-thumbnailer\
+    gnome-desktop4\
     gnome-menus\
     gnome-online-accounts-libs\
     gnome-remote-desktop\
