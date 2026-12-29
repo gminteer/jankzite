@@ -64,3 +64,6 @@ mv /var/lib/noctalia-greeter/sync.toml /usr/share/noctalia-greeter
 
 # todo: test to see if this is necessary
 semanage fcontext -a -e /var/lib/greetd /var/lib/noctalia-greeter
+
+# remove desktop entry for Noctalia
+rm /usr/share/applications/dev.noctalia.Noctalia.desktop
