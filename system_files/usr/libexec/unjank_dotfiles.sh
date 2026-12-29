@@ -40,6 +40,9 @@ fi
 # Install cursor plugin dependency
 pip install --user win2xcur
 
+# update tv channels
+tv update-channels
+
 # Clean up likely cruft
 CFG_CRUFT=(
     evolution
