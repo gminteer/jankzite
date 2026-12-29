@@ -41,6 +41,10 @@ match.app_id = "^qt6ct$"
 default_floating = true
 
 [[window_rule]]
+match.app_id = "^nwg-look$"
+default_floating = true
+
+[[window_rule]]
 match.app_id = "^virt-manager$"
 default_maximize = true
 default_scrolling_column = "vmm"
