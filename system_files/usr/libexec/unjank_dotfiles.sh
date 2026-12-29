@@ -25,7 +25,6 @@ config_path = "~/.config/umbriel/keybinds.toml"
 
 EOF
 
-
 # Install noctalia vscode theme
 code --install-extension Noctalia.noctaliatheme --force
 if [ -f ~/.config/Code/User/settings.json ]; then
@@ -42,6 +41,9 @@ pip install --user win2xcur
 
 # update tv channels
 tv update-channels
+
+# enable greeter-sync
+sudo noctalia-greeter passwordless-sync enable "$(whoami)"
 
 # Clean up likely cruft
 CFG_CRUFT=(
