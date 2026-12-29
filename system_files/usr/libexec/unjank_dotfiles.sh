@@ -14,12 +14,17 @@ $COPY -a --exclude=noctalia.toml /etc/xdg/umbriel ~/.config
 $COPY /etc/xdg/starship.toml ~/.config/
 $COPY /etc/xdg/kitty/kitty.conf ~/.config/kitty/
 
+if [ ! -f ~/.local/state/noctalia/settings.toml ]; then
+    mkdir -p ~/.local/state/noctalia
+    touch ~/.local/state/noctalia/settings.toml
+fi
 cat << 'EOF' >> ~/.local/state/noctalia/settings.toml
 
 [plugin_settings."soul/umbriel-keybinds"]
 config_path = "~/.config/umbriel/keybinds.toml"
 
 EOF
+
 
 # Install noctalia vscode theme
 code --install-extension Noctalia.noctaliatheme --force
@@ -29,7 +34,7 @@ if [ -f ~/.config/Code/User/settings.json ]; then
     mv ~/.config/Code/User/settings.json ~/backup/.config/Code/User/
     mv /tmp/settings.json ~/.config/Code/User/
 else
-    echo '{"workbench.colorTheme" = "NoctaliaTheme"}' > ~/.config/Code/User/settings.json
+    echo '{"workbench.colorTheme":"NoctaliaTheme"}' > ~/.config/Code/User/settings.json
 fi
 
 # Install cursor plugin dependency
