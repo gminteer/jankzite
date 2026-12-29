@@ -2,6 +2,26 @@
 
 A rough Work In Progress of what will eventually be an opinionated spin on Bazzite with Noctalia as the default shell.
 
+## Getting janky
+
+Here be dragons. This all works on my machine, and so far my (limited) testing in VMs seems pretty solid, but don't bet the farm on it just yet. I also haven't tested rebasing from other ublue OSes (just bazzite and bazzite-gnome)
+
+1. Rebase to Jankzite by running `rpm-ostree rebase ostree-image-signed:docker://ghcr.io/jankzone/jankzite`
+
+2. Reboot when prompted.
+
+3. Optional, but recommended: don't log in graphically after the reboot. Hit Ctrl-Alt-F2 to get to a console session, log in, and run `/var/libexec/unjank_dotfiles.sh`, this will
+
+  - copy the system config into your homedir (existing files get moved to `~/backup/`)
+
+  - move old gnome/kde confifg files and local/share data into `~/backup`
+
+  - install the vscode theme and configure vscode to use noctalia's colors
+
+  - install the python library the umbriel cursors plugin needs
+
+4. Login and hit `super`, then type `/apps`
+
 ## What it is/does
 
 The base is currently bazzite-nvidia-gnome-open, with most of gnome's core stripped out (sorry `rom-properties` got dropped because it doesn't support Luciole)
