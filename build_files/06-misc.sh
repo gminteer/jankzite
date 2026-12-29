@@ -24,6 +24,9 @@ systemctl enable jankzite-flatpak-theme-overrides.service
 fc-cache -fr
 gtk-update-icon-cache -f -t /usr/share/icons/hicolor
 
+# jankhax: stop steam "wrong ELF class logspam"
+sed -i '/\/usr\/bin\/steam/ s/$/ 2> >(grep -v "wrong ELF class" >&2)/g' /usr/bin/bazzite-steam
+
 # cleanup
 dnf5 clean all
 rm -rf\
