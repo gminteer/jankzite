@@ -11,16 +11,11 @@ Here be dragons. This all works on my machine, and so far my (limited) testing i
 2. Reboot when prompted.
 
 3. Optional, but recommended: don't log in graphically after the reboot. Hit Ctrl-Alt-F2 to get to a console session, log in, and run `/var/libexec/unjank_dotfiles.sh`, this will
-
-  - copy the system config into your homedir (existing files get moved to `~/backup/`)
-
-  - move old gnome/kde confifg files and local/share data into `~/backup`
-
-  - install the vscode theme and configure vscode to use noctalia's colors
-
-  - install the python library the umbriel cursors plugin needs
-
-4. Login and hit `super`, then type `/apps`
+    - copy the system config into your homedir (existing files get moved to `~/backup/`)
+    - move old gnome/kde config files and local/share data into `~/backup`
+    - install the vscode theme and configure vscode to use noctalia's colors
+    - install the python library the umbriel cursors plugin needs
+    - enable passwordless noctalia-greeter sync
 
 ## What it is/does
 
@@ -51,6 +46,40 @@ On first boot there's a oneshot service (see `/usr/libexec/unjank_flatpaks.sh` f
 - Virtual Machine Manager
 - Fedora Media Writer
 
+## CLI cheatsheet for old Unix heads
+
+A couple of the core unix utils have been aliased over:
+
+- `ls` -> `eza`, a lot of the common `ls` aliases are there and map to their eza equivalents (`l.`, `l1`, `ll`)
+
+- `*grep` -> `ug`
+
+- `man` -> `batman`
+
+A couple of others have been aliased for default options:
+
+- `cp` -> `cp -v`
+- `mv` -> `mv -v`
+- `rm` -> `rm -Iv`
+
+- `del` and `undel` are just aliases to `trash-put` and `trash-restore`
+
+Other than that:
+
+- `ctrl-T` runs television, which is a fuzzy thing finder `tv list-channels` to see all the things you can browse through. You can hit `ctrl-T` again to change the channel.
+
+- `fd` is a better `find`
+
+- `inxi` is an easy way to get hardware/system info
+
+- `ripgrep` lets you search multiple files for a given string easily
+
+- `isd` gives you a TUI for systemd units
+
+- `lazyjournal` is a decent journal viewer
+
+- `snitch` is a better `netstat`
+
 ## Janky things
 
 - Templating is turned on out of the box for everything supported and shipped, but discord needs a bit of manual intervention: log in to vesktop, then pick one of the three Noctalia themes in vencord settings.
@@ -59,13 +88,13 @@ On first boot there's a oneshot service (see `/usr/libexec/unjank_flatpaks.sh` f
 
 - Since I'm not building installer ISOs, rebasing will likely result in homedirs with some unneeded / stale config files. More importantly, you don't automatically get files from `/etc/skel`. Manual homedir janitorial work is recommended. Running `super` + `/apps` to set default apps is also recommended. An experimental script to automate the cleanup is in `/usr/libexec/unjank_dotfiles.sh`, not recommended if your system is lived in and not an instant swap from freshly installed mainline Bazzite, but won't actually delete anything (it'll move cruft to `~/backup`)
 
-- The system is rigged to run fish instead of bash if bash is being run as an interactive session by UID 1000, set DONT_FISH to anything in your environment to bypass it (`/etc/profile.d/ZZ-go-fish.sh`)
-
-- Starship doesn't actually support xdg config dirs, so if you want to customize your starship prompt, make sure to `set -e STARSHIP_CONFIG` in your `~/.config/fish/config.fish`.
+- The system is rigged to run fish instead of bash if bash is being run as an interactive session by UID 1000, set DONT_FISH to anything in your environment to bypass it (`/etc/profile.d/zz-go-fish.sh`)
 
 - There's a oneshot script that pokes holes in the flatpak default sandbox in the hopes of exposing theme data to flatpak apps
 
 - There's no noctalia widget for setting idle timeouts. The default config shuts off the screen after 5 minutes of inactivity. Configure your idle to lockscreen / idle to screen off parameters with a text editor in your `~/.config/noctalia/config.toml` like a proper nerd.
+
+- The umbriel keybinds widget works perfectly fine on my system, but it's fucked in the VMs I've tested it in and I'm not sure why yet.
 
 ## Other notes
 
@@ -81,24 +110,14 @@ On first boot there's a oneshot service (see `/usr/libexec/unjank_flatpaks.sh` f
 
 Things that should probably happen:
 
-- ~~make sure the template has all the configuration needed so that the user gets dropped inato noctalia shell with reasonable defaults~~. Reasonably close to complete:
-  - themed noctalia-greeter with convergence background
-  - themed noctalia environment with umbriel color sync
-  - enabled templating for supported apps
-  - enabled and configured useful widgets
-  - styled qt and kde apps, including flatpaks
-  - set a couple of useful umbriel window rules
-
 - make sure theme application is consistent across
-  - local GTK/QtWidget/QML apps
-  - GTK/QtWidget/QML flatpaks
-  - supported CLI tools
+  - local GTK/QtWidget/QML apps ☑️
+  - GTK/QtWidget/QML flatpaks ☑️
+  - supported CLI tools ☑️
 
-- rebrand it so it stops identifying as "Bazzite"
+- rebrand it so it stops identifying as "Bazzite" ☑️
 
 - continue to inflict my styles upon the system
-
-- see how easy it'd be to preconfigure vscode and discord to pick up on the theme engine. vesktop looks like it requires a login before the files that i'd need to modify to enable the noctalia theme exist.
 
 - write some noctalia plugins to integrate system better
   - providers for bazaar / portal entries / ujust scripts?
