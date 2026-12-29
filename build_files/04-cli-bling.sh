@@ -20,6 +20,7 @@ dnf5 install -y\
     ripgrep\
     starship\
     television\
+    trash-cli\
     ugrep\
     zoxide
 
