@@ -31,11 +31,9 @@ HIDE_LIST=(
     pick
     configure-us-intl-dead-keys
 )
-for recipe in "${HIDE_LIST[@]}"; do
-    file=$(grep -rl "^$recipe:" /usr/share/ublue-os/just/)
-    sed -i "/^$recipe:/i [private]" $file
-done
-
+# TODO rewrite LLM slop
+pattern=$(IFS='|'; echo "${HIDE_LIST[*]}")
+sed -i -E "/^(${pattern})(:|[[:space:]])/i [private]" /usr/share/ublue-os/just/*.just
 # rebuild caches
 fc-cache -fr
 gtk-update-icon-cache -f -t /usr/share/icons/hicolor
