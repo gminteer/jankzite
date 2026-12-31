@@ -21,6 +21,21 @@ EOF
 systemctl enable jankzite-flatpak-cleanup.service
 systemctl enable jankzite-flatpak-theme-overrides.service
 
+# hide non-applicable ujust scripts
+HIDE_LIST=(
+    bazzite-cli
+    steamos-automount
+    setup-virtualization
+    restore-gnome-folders
+    restore-gnome-de-settings
+    pick
+    configure-us-intl-dead-keys
+)
+for recipe in "${HIDE_LIST[@]}"; do
+    file=$(grep -rl "^$recipe:" /usr/share/ublue-os/just/)
+    sed -i "/^$recipe:/i [private]" $file
+done
+
 # rebuild caches
 fc-cache -fr
 gtk-update-icon-cache -f -t /usr/share/icons/hicolor
