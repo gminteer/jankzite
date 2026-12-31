@@ -45,6 +45,15 @@ match.app_id = "^nwg-look$"
 default_floating = true
 
 [[window_rule]]
+match.app_id = "^ujust-runner$"
+default_floating = true
+
+[[window_rule]]
+match.app_id = "^com.microsoft.VSCode$"
+default_scrolling_column = "vscode"
+default_column_display = "tabbed"
+
+[[window_rule]]
 match.app_id = "^virt-manager$"
 default_maximize = true
 default_scrolling_column = "vmm"

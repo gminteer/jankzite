@@ -2,6 +2,10 @@
 behavior_order = ["lock", "screen-off"]
 pre_action_fade_seconds = 2.0
 
+[[plugins.sources]]
+name = "system"
+location = "/usr/share/noctalia/plugins"
+
 [plugins]
 enabled = [
     "barrulus/umbriel-shaders",
@@ -11,7 +15,9 @@ enabled = [
     "vn1k/cursor",
     "prponkshe/umbriel-displays",
     "soul/umbriel-keybinds",
-    "thaer99ob/default-apps"
+    "thaer99ob/default-apps",
+    "dumbasaroc/bazaarsearch",
+    "jankzone/ujust"
 ]
 
 [plugin_settings."nzlov/daily-wallpaper"]

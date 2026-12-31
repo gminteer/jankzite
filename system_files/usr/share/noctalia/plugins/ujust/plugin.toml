@@ -1,0 +1,63 @@
+id = "jankzone/ujust"
+name = "ujust recipes"
+version = "0.0.1"
+plugin_api = 24
+author = "h3lmut"
+description = "Search and run ujust recipes"
+dependencies = ["ujust"]
+
+[[launcher_provider]]
+id = "recipes"
+entry = "ujust.luau"
+prefix = "uj"
+glyph = "terminal-2"
+include_in_global_search = false
+debounce_ms = 15
+
+[[launcher_provider.category]]
+label = "Bazzite"
+glyph = "device-gamepad-2"
+
+[[launcher_provider.category]]
+label = "System"
+glyph = "cpu"
+
+[[launcher_provider.category]]
+label = "Apps"
+glyph = "apps"
+
+[[launcher_provider.category]]
+label = "Audio"
+glyph = "volume"
+
+[[launcher_provider.category]]
+label = "Automounting"
+glyph = "database-heart"
+
+[[launcher_provider.category]]
+label = "Development"
+glyph = "code-dots"
+
+[[launcher_provider.category]]
+label = "Gaming"
+glyph = "pacman"
+
+[[launcher_provider.category]]
+label = "Hardware"
+glyph = "nut"
+
+[[launcher_provider.category]]
+label = "Network"
+glyph = "network"
+
+[[launcher_provider.category]]
+label = "System"
+glyph = "cpu-2"
+
+[[launcher_provider.category]]
+label = "Utilities"
+glyph = "tool"
+
+[[launcher_provider.category]]
+label = "Virtualization"
+glyph = "cloud-network"
