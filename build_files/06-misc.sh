@@ -30,8 +30,12 @@ HIDE_LIST=(
     restore-gnome-de-settings
     pick
     configure-us-intl-dead-keys
+    setup-boot-windows-steam
+    add-protonplus-to-steam
+    add-updater-to-steam
 )
-# TODO rewrite LLM slop
+# I got the sed line from an LLM, but I'm pretty sure I understand it,
+# and I've always needed tools to decode/encode regexes anyways
 pattern=$(IFS='|'; echo "${HIDE_LIST[*]}")
 sed -i -E "/^(${pattern})(:|[[:space:]])/i [private]" /usr/share/ublue-os/just/*.just
 # rebuild caches
