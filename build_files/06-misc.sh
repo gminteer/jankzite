@@ -21,6 +21,10 @@ EOF
 systemctl enable jankzite-flatpak-cleanup.service
 systemctl enable jankzite-flatpak-theme-overrides.service
 
+# monkeypatch brew.sh profile script to only run on UID 1000
+# shellcheck disable=SC2016
+sed -i '1a\[[ $(id -u) -ne 1000 ]] && exit 0 # disable if not uid 1000' /etc/brew/brew.sh
+
 # hide non-applicable ujust scripts
 HIDE_LIST=(
     bazzite-cli
@@ -38,6 +42,7 @@ HIDE_LIST=(
 # and I've always needed tools to decode/encode regexes anyways
 pattern=$(IFS='|'; echo "${HIDE_LIST[*]}")
 sed -i -E "/^(${pattern})(:|[[:space:]])/i [private]" /usr/share/ublue-os/just/*.just
+
 # rebuild caches
 fc-cache -fr
 gtk-update-icon-cache -f -t /usr/share/icons/hicolor
