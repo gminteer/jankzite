@@ -2,9 +2,24 @@
 behavior_order = ["lock", "screen-off"]
 pre_action_fade_seconds = 2.0
 
-[[plugins.sources]]
+[[plugins.source]]
 name = "system"
 location = "/usr/share/noctalia/plugins"
+kind = "path"
+enabled = true
+
+[[plugins.source]]
+name = "official"
+kind = "git"
+location = "https://github.com/noctalia-dev/official-plugins"
+enabled = true
+
+[[plugins.source]]
+name = "community"
+kind = "git"
+location = "https://github.com/noctalia-dev/community-plugins"
+enabled = true
+
 
 [plugins]
 enabled = [
