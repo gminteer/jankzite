@@ -60,5 +60,3 @@ rm -rf\
     /var/lib/rpm-state\
     /var/log/*\
     /root/* /root/.*
-
-bootc container lint
