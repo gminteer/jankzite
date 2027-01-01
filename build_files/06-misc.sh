@@ -23,7 +23,7 @@ systemctl enable jankzite-flatpak-theme-overrides.service
 
 # monkeypatch brew.sh profile script to only run on UID 1000
 # shellcheck disable=SC2016
-sed -i '1a\[[ $(id -u) -ne 1000 ]] && exit 0 # disable if not uid 1000' /etc/brew/brew.sh
+sed -i '1a\[[ $(id -u) -ne 1000 ]] && exit 0 # disable if not uid 1000' /etc/profile.d/brew.sh
 
 # hide non-applicable ujust scripts
 HIDE_LIST=(
