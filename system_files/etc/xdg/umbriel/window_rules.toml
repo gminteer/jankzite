@@ -29,7 +29,7 @@ default_focused = false
 default_pinned = true
 
 [[window_rule]]
-match.app_id = "^org\\.fcitx\\.fcitx5-config-qt$"
+match.app_id = "^org.fcitx.fcitx5-config-qt$"
 default_floating = true
 
 [[window_rule]]
