@@ -63,9 +63,9 @@ local function filterAndShow(query: string)
     local cmdMatch = recipe and n == r
 
     local matched = (q == "") or
-      string.find(n, q, 1, true) or
-      string.find(d, q, 1, true) or
-      string.find(c, q, 1, true)
+      n:find(q, 1, true) or
+      d:find(q, 1, true) or
+      c:find(q, 1, true)
 
     if matched then
       local score = 50
@@ -154,7 +154,7 @@ function onActivate(id: string)
     return
   end
 
-  local cmd = string.match(id, "^run:(.+)$") or string.match(id, "^raw:(.+)$")
+  local cmd = id:match("^run:(.+)$") or id:match("^raw:(.+)$")
   if not cmd then
     return
   end
