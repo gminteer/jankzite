@@ -93,8 +93,8 @@ Other than that:
 - There's a oneshot script that pokes holes in the flatpak default sandbox in the hopes of exposing theme data to flatpak apps
 
 - There's no noctalia widget for setting idle timeouts. The default config shuts off the screen after 5 minutes of inactivity. Configure your idle to lockscreen / idle to screen off parameters with a text editor in your `~/.config/noctalia/config.toml` like a proper nerd.
-
 - The umbriel keybinds widget works perfectly fine on my system, but it's fucked in the VMs I've tested it in and I'm not sure why yet.
+
 
 ## Other notes
 
@@ -120,5 +120,8 @@ Things that should probably happen:
 - continue to inflict my styles upon the system
 
 - write some noctalia plugins to integrate system better
-  - providers for bazaar / portal entries / ujust scripts?
-  - maybe a widget that talks to bazzite updater?
+  - providers for:
+    - bazaar ☑️ (there's a community plugin already)
+    - portal entries ❌ (i'm gonna wait until portal v2 comes out before doing anything in that direction)
+    - ujust scripts ☑️ (baked it into the image; I'm not sure there's much point in submitting it to community plugins just yet)
+  - maybe a widget that talks to bazzite updater? ❌ (to what end?)
