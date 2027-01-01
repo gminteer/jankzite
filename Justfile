@@ -100,15 +100,19 @@ build $target_image=image_name $tag=default_tag:
 
     BUILD_ARGS=()
     LABELS=()
+    # Probably a better way to gather up these variables
+    BASE_IMAGE="$(grep -E '^FROM ' Containerfile | grep -v 'AS ctx' | tail -n1 | awk '{print $2}')"
+    FEDORA_VERSION="$(skopeo inspect "docker://${BASE_IMAGE}" | jq -r '.Labels["org.opencontainers.image.version"]' | cut -d. -f1)"
     GIT_SHA="$(git rev-parse --short HEAD 2>/dev/null || echo 'local')"
     BUILD_DATE="$(date +%Y%m%d)"
-    VERSION_TAG="${tag}.${BUILD_DATE}-${GIT_SHA}"
+    VERSION_TAG="${FEDORA_VERSION}.${BUILD_DATE}-${GIT_SHA}"
+
     if [[ -z "$(git status -s)" ]]; then
         LABELS+=("--label" "io.artifacthub.package.readme-url=https://raw.githubusercontent.com/{{ repo_organization }}/{{ image_name }}/${GIT_SHA}/README.md")
         LABELS+=("--label" "org.opencontainers.image.documentation=https://raw.githubusercontent.com/{{ repo_organization }}/{{ image_name }}/${GIT_SHA}/README.md")
         LABELS+=("--label" "org.opencontainers.image.source=https://github.com/{{ repo_organization }}/{{ image_name }}/blob/${GIT_SHA}/Containerfile")
         LABELS+=("--label" "org.opencontainers.image.url=https://github.com/{{ repo_organization }}/{{ image_name }}/tree/${GIT_SHA}")
-        LABELS+=("--label" "org.opencontainers.image.version={{ default_tag }}.$(date +%Y%m%d)-${GIT_SHA}")
+        LABELS+=("--label" "org.opencontainers.image.version=${VERSION_TAG}")
     fi
     BUILD_ARGS+=("--build-arg" "IMAGE_NAME={{ image_name }}")
     BUILD_ARGS+=("--build-arg" "REPO_ORGANIZATION={{ repo_organization }}")
