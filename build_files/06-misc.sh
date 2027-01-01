@@ -51,6 +51,7 @@ sed -i '/\/usr\/bin\/steam/ s/$/ 2> >(grep -v "wrong ELF class" >&2)/g' /usr/bin
 
 # cleanup
 dnf5 clean all
+# shellcheck disable=SC2114
 rm -rf\
     /boot/extlinux\
     /run/dnf\
