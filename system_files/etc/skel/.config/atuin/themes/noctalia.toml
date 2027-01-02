@@ -1,0 +1,12 @@
+[theme]
+name = "noctalia"
+
+[colors]
+AlertInfo = "#b8bb26"
+AlertWarn = "#83a598"
+AlertError = "#fb4934"
+Annotation = "#ebdbb2"
+Guidance = "#fabd2f"
+Important = "#b8bb26"
+Title = "#b8bb26"
+Muted = "#76706c"

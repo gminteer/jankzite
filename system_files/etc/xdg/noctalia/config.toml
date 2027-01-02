@@ -20,7 +20,6 @@ kind = "git"
 location = "https://github.com/noctalia-dev/community-plugins"
 enabled = true
 
-
 [plugins]
 enabled = [
     "barrulus/umbriel-shaders",
@@ -79,6 +78,10 @@ builtin = "Gruvbox"
 [theme.templates]
 builtin_ids = ["btop", "gtk3", "gtk4", "kcolorscheme", "kitty", "luciole", "qt", "umbriel"]
 community_ids = ["discord", "vscode", "fastfetch", "bat", "eza", "fzf", "micro", "starship", "pywalfox"]
+
+[theme.templates.user.atuin]
+input_path = "/etc/xdg/noctalia/templates/atuin.toml"
+output_path = "~/.config/atuin/themes/noctalia.toml"
 
 [wallpaper.default]
 path = "/usr/share/backgrounds/convergence.jxl"
