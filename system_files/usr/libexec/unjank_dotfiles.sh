@@ -11,7 +11,6 @@ COPY="rsync -v --backup --backup-dir=~/backup/"
 
 $COPY -a /etc/skel/ ~/
 $COPY -a --exclude=noctalia.toml /etc/xdg/umbriel ~/.config
-$COPY /etc/xdg/starship.toml ~/.config/
 $COPY /etc/xdg/kitty/kitty.conf ~/.config/kitty/
 
 if [ ! -f ~/.local/state/noctalia/settings.toml ]; then
