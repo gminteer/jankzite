@@ -10,7 +10,7 @@ Here be dragons. This all works on my machine, and so far my (limited) testing i
 
 2. Reboot when prompted.
 
-3. Optional, but recommended: don't log in graphically after the reboot. Hit Ctrl-Alt-F2 to get to a console session, log in, and run `/var/libexec/unjank_dotfiles.sh`, this will
+3. ~~Optional, but recommended:~~ don't log in graphically after the reboot. Hit Ctrl-Alt-F2 to get to a console session, log in, and run `/usr/libexec/unjank_dotfiles.sh`, this will
     - copy the system config into your homedir (existing files get moved to `~/backup/`)
     - move old gnome/kde config files and local/share data into `~/backup`
     - install the vscode theme and configure vscode to use noctalia's colors
@@ -82,23 +82,25 @@ Other than that:
 
 ## Janky things
 
-- Templating is turned on out of the box for everything supported and shipped, but discord needs a bit of manual intervention: log in to vesktop, then pick one of the three Noctalia themes in vencord settings.
+- Templating is turned on out of the box for everything supported and shipped, but discord and firefox need a bit of manual intervention:
+  - in vesktop, log in then pick one of the three Noctalia themes in vencord settings.
+  - in firefox, open the settings for the pywalfox extension and click on the sync button.
 
 - I injected a font config at priority "1 higher than it should be" to set default `sans`, `serif`, and `monospace` fonts (`/etc/fonts/conf.d/70-default-generic-fonts.conf`). Default `sans` is `Adwaita Sans`, `serif` is `Noto Serif` (because I don't have a license to ship `Book Antiqua`), and `monospace` is `Cascadia Code NF`
 
-- Since I'm not building installer ISOs, rebasing will likely result in homedirs with some unneeded / stale config files. More importantly, you don't automatically get files from `/etc/skel`. Manual homedir janitorial work is recommended. Running `super` + `/apps` to set default apps is also recommended. An experimental script to automate the cleanup is in `/usr/libexec/unjank_dotfiles.sh`, not recommended if your system is lived in and not an instant swap from freshly installed mainline Bazzite, but won't actually delete anything (it'll move cruft to `~/backup`)
+- Since I'm not building installer ISOs, rebasing will likely result in homedirs with some unneeded / stale config files. More importantly, you don't automatically get files from `/etc/skel`. Manual homedir janitorial work is recommended. Running `super` + `/apps` to set default apps is also recommended. An experimental script to automate the cleanup is in `/usr/libexec/unjank_dotfiles.sh`, not recommended if your system is lived in and not an instant swap from freshly installed mainline Bazzite, but won't actually delete anything (it'll move cruft to `~/backup`) and could be a reasonable start on manually reconciling your dotfiles.
 
 - The system is rigged to run fish instead of bash if bash is being run as an interactive session by UID 1000, set DONT_FISH to anything in your environment to bypass it (`/etc/profile.d/zz-go-fish.sh`)
 
 - There's a oneshot script that pokes holes in the flatpak default sandbox in the hopes of exposing theme data to flatpak apps
 
 - There's no noctalia widget for setting idle timeouts. The default config shuts off the screen after 5 minutes of inactivity. Configure your idle to lockscreen / idle to screen off parameters with a text editor in your `~/.config/noctalia/config.toml` like a proper nerd.
-- The umbriel keybinds widget works perfectly fine on my system, but it's fucked in the VMs I've tested it in and I'm not sure why yet.
 
+- The umbriel keybinds widget works perfectly fine on my system, but it's fucked in the VMs I've tested it in and I'm not sure why yet.
 
 ## Other notes
 
-- oo7 is installed and hooked into greetd for secret storage.
+- oo7 is installed and hooked into greetd for secret storage. Seahorse a/k/a "Passwords and keys" is the GUI for sticking passphrases in your keyring to unlock gpg/ssh keys at login if you're into that.
 
 - Default input mode: `right-alt` is set to compose, fcitx5 runs at login, and `mozc` is enabled by default. This means pressing ctrl+space with a focused text input field will flip between latin / romaji input, pressing `super+grave` will show fcitx's quick phrase tool (emoji picker), and pressing `right-alt`, `$MODIFIER`, `$BASE_CHAR` in sequence will get you [all sorts of wacky glyphs](https://en.wikipedia.org/wiki/Compose_key).
 
